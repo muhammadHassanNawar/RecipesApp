@@ -7,7 +7,13 @@
 
 import UIKit
 
-// MARK: - Main wireFrame Protocol method to navigate to recipe details
-class SearchWireFrame {
+protocol SearchWireFrameProtocol {
+    func showRecipeDetails(recipe: Recipe)
+}
+
+// MARK: - Search wireFrame Protocol method to navigate to recipe details
+class SearchWireFrame: SearchWireFrameProtocol {
     var parentNavigationController: UINavigationController?
+    func showRecipeDetails(recipe: Recipe) {
+    }
 }

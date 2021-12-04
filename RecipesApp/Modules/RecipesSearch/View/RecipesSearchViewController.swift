@@ -66,6 +66,7 @@ class RecipesSearchViewController: UIViewController {
     private func updateSuggestionTableViewHeight() {
         self.suggestionTableViewHeight.constant = CGFloat((self.sortedSuggestions.count * suggestionCellHeight))
         self.view.layoutIfNeeded()
+        self.suggestionTableView.scroll(to: .top, animated: false)
         self.suggestionTableView.reloadData()
     }
     
@@ -152,11 +153,11 @@ extension RecipesSearchViewController: SearchView {
         self.suggestionsBackgroundView.isHidden = false
         self.suggestionTableView.isHidden = false
         self.updateSuggestionTableViewHeight()
-        self.suggestionTableView.scroll(to: .top, animated: false)
     }
     
     func updateSortedSuggestionsList(with sortedSuggestions: [String]) {
         self.sortedSuggestions = sortedSuggestions
+        self.updateSuggestionTableViewHeight()
     }
     
     func updateSearchBarText(text: String) {

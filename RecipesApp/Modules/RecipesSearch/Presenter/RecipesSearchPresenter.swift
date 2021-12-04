@@ -86,6 +86,11 @@ class RecipesSearchPresenter {
         }
     }
     
+    private func showRecipeDetails(index: Int) {
+        let recipe = recipesModels[index].recipe
+        wireFrame.showRecipeDetails(recipe: recipe)
+    }
+    
     private func loadSortedSuggestions() {
         interactor?.loadSortedSuggestions { [weak self] suggestions in
             guard let suggestions = suggestions else { return }
@@ -207,6 +212,6 @@ extension RecipesSearchPresenter: SearchPresenterProtocol {
     }
     
     func didSelectRowInRecipesTable(index: Int) {
-        print("selected")
+        self.showRecipeDetails(index: index)
     }
 }
