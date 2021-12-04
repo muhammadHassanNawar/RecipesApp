@@ -19,6 +19,21 @@
 		1F72024F275BC913002B0B91 /* HostService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F72024E275BC913002B0B91 /* HostService.swift */; };
 		1F720254275BC922002B0B91 /* NetworkInterface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F720253275BC922002B0B91 /* NetworkInterface.swift */; };
 		1F720259275BC931002B0B91 /* CoreNetwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F720258275BC931002B0B91 /* CoreNetwork.swift */; };
+		1F7202A1275BCF29002B0B91 /* RecipeCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7202A0275BCF29002B0B91 /* RecipeCell.swift */; };
+		1F7202A9275BCF58002B0B91 /* RecipeCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1F7202A8275BCF58002B0B91 /* RecipeCell.xib */; };
+		1F7202AE275BCF8B002B0B91 /* FilterCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7202AD275BCF8B002B0B91 /* FilterCell.swift */; };
+		1F7202B3275BCF9B002B0B91 /* FilterCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1F7202B2275BCF9B002B0B91 /* FilterCell.xib */; };
+		1F7202B8275BCFC4002B0B91 /* SuggestedCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1F7202B7275BCFC4002B0B91 /* SuggestedCell.xib */; };
+		1F7202BD275BCFE6002B0B91 /* SuggestedCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7202BC275BCFE6002B0B91 /* SuggestedCell.swift */; };
+		1F7202C2275BD04C002B0B91 /* SearchModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7202C1275BD04C002B0B91 /* SearchModel.swift */; };
+		1F7202C7275BD0B7002B0B91 /* RecipesSearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7202C6275BD0B7002B0B91 /* RecipesSearchViewController.swift */; };
+		1F7202CC275BD0E2002B0B91 /* RecipesSearchPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7202CB275BD0E2002B0B91 /* RecipesSearchPresenter.swift */; };
+		1F7202D1275BD11C002B0B91 /* RecipesSearchInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7202D0275BD11C002B0B91 /* RecipesSearchInteractor.swift */; };
+		1F7202D6275BD151002B0B91 /* SortedSuggestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7202D5275BD151002B0B91 /* SortedSuggestions.swift */; };
+		1F7202DB275BD18B002B0B91 /* RecipesSearchWireFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7202DA275BD18B002B0B91 /* RecipesSearchWireFrame.swift */; };
+		1F7202E0275BD1CB002B0B91 /* RecipesSearchModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7202DF275BD1CB002B0B91 /* RecipesSearchModule.swift */; };
+		1F7202E5275BD5F4002B0B91 /* RecipesSearchViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1F7202E4275BD5F4002B0B91 /* RecipesSearchViewController.xib */; };
+		1FAB9C5A275BDB980095B0EA /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1FAB9C59275BDB980095B0EA /* Launch Screen.storyboard */; };
 		803E67F59CC728BE69DA4897 /* Pods_RecipesAppTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DE5CA7EDAAF067C004DB9B83 /* Pods_RecipesAppTests.framework */; };
 		C170C1A38607E884FDC16F36 /* Pods_RecipesApp_RecipesAppUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E6A2AF29D58E72F08F35BBA8 /* Pods_RecipesApp_RecipesAppUITests.framework */; };
 		E769EE16A257341057FCC03C /* Pods_RecipesApp.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D56C47F9F31BEC72F63D6D0F /* Pods_RecipesApp.framework */; };
@@ -60,6 +75,21 @@
 		1F72024E275BC913002B0B91 /* HostService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostService.swift; sourceTree = "<group>"; };
 		1F720253275BC922002B0B91 /* NetworkInterface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkInterface.swift; sourceTree = "<group>"; };
 		1F720258275BC931002B0B91 /* CoreNetwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreNetwork.swift; sourceTree = "<group>"; };
+		1F7202A0275BCF29002B0B91 /* RecipeCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeCell.swift; sourceTree = "<group>"; };
+		1F7202A8275BCF58002B0B91 /* RecipeCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RecipeCell.xib; sourceTree = "<group>"; };
+		1F7202AD275BCF8B002B0B91 /* FilterCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterCell.swift; sourceTree = "<group>"; };
+		1F7202B2275BCF9B002B0B91 /* FilterCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = FilterCell.xib; sourceTree = "<group>"; };
+		1F7202B7275BCFC4002B0B91 /* SuggestedCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SuggestedCell.xib; sourceTree = "<group>"; };
+		1F7202BC275BCFE6002B0B91 /* SuggestedCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuggestedCell.swift; sourceTree = "<group>"; };
+		1F7202C1275BD04C002B0B91 /* SearchModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchModel.swift; sourceTree = "<group>"; };
+		1F7202C6275BD0B7002B0B91 /* RecipesSearchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipesSearchViewController.swift; sourceTree = "<group>"; };
+		1F7202CB275BD0E2002B0B91 /* RecipesSearchPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipesSearchPresenter.swift; sourceTree = "<group>"; };
+		1F7202D0275BD11C002B0B91 /* RecipesSearchInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipesSearchInteractor.swift; sourceTree = "<group>"; };
+		1F7202D5275BD151002B0B91 /* SortedSuggestions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SortedSuggestions.swift; sourceTree = "<group>"; };
+		1F7202DA275BD18B002B0B91 /* RecipesSearchWireFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipesSearchWireFrame.swift; sourceTree = "<group>"; };
+		1F7202DF275BD1CB002B0B91 /* RecipesSearchModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipesSearchModule.swift; sourceTree = "<group>"; };
+		1F7202E4275BD5F4002B0B91 /* RecipesSearchViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RecipesSearchViewController.xib; sourceTree = "<group>"; };
+		1FAB9C59275BDB980095B0EA /* Launch Screen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen.storyboard"; sourceTree = "<group>"; };
 		2672AABB4D3B89D96494F199 /* Pods-RecipesApp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RecipesApp.release.xcconfig"; path = "Target Support Files/Pods-RecipesApp/Pods-RecipesApp.release.xcconfig"; sourceTree = "<group>"; };
 		2BFDCAB962F84ACC9A0A37DA /* Pods-RecipesAppTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RecipesAppTests.release.xcconfig"; path = "Target Support Files/Pods-RecipesAppTests/Pods-RecipesAppTests.release.xcconfig"; sourceTree = "<group>"; };
 		C185946ECCB03D093B61B3D0 /* Pods-RecipesApp.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RecipesApp.debug.xcconfig"; path = "Target Support Files/Pods-RecipesApp/Pods-RecipesApp.debug.xcconfig"; sourceTree = "<group>"; };
@@ -127,6 +157,7 @@
 				1F720225275BC6EC002B0B91 /* Extensions */,
 				1F720224275BC6E9002B0B91 /* Resources */,
 				1F720223275BC6E5002B0B91 /* Network */,
+				1F720290275BCE13002B0B91 /* Modules */,
 			);
 			path = RecipesApp;
 			sourceTree = "<group>";
@@ -166,6 +197,7 @@
 				1F7201C6275BB41A002B0B91 /* AppDelegate.swift */,
 				1F7201CF275BB41B002B0B91 /* Assets.xcassets */,
 				1F7201D4275BB41B002B0B91 /* Info.plist */,
+				1FAB9C59275BDB980095B0EA /* Launch Screen.storyboard */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -179,6 +211,123 @@
 				1F720236275BC730002B0B91 /* UICollectionView.swift */,
 			);
 			path = Extensions;
+			sourceTree = "<group>";
+		};
+		1F720290275BCE13002B0B91 /* Modules */ = {
+			isa = PBXGroup;
+			children = (
+				1F720298275BCE5E002B0B91 /* RecipesSearch */,
+			);
+			path = Modules;
+			sourceTree = "<group>";
+		};
+		1F720294275BCE52002B0B91 /* Entity */ = {
+			isa = PBXGroup;
+			children = (
+				1F7202D5275BD151002B0B91 /* SortedSuggestions.swift */,
+			);
+			path = Entity;
+			sourceTree = "<group>";
+		};
+		1F720295275BCE54002B0B91 /* Wireframe */ = {
+			isa = PBXGroup;
+			children = (
+				1F7202DA275BD18B002B0B91 /* RecipesSearchWireFrame.swift */,
+			);
+			path = Wireframe;
+			sourceTree = "<group>";
+		};
+		1F720296275BCE58002B0B91 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				1F7202C1275BD04C002B0B91 /* SearchModel.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		1F720297275BCE5A002B0B91 /* Module */ = {
+			isa = PBXGroup;
+			children = (
+				1F7202DF275BD1CB002B0B91 /* RecipesSearchModule.swift */,
+			);
+			path = Module;
+			sourceTree = "<group>";
+		};
+		1F720298275BCE5E002B0B91 /* RecipesSearch */ = {
+			isa = PBXGroup;
+			children = (
+				1F720297275BCE5A002B0B91 /* Module */,
+				1F720296275BCE58002B0B91 /* Model */,
+				1F720295275BCE54002B0B91 /* Wireframe */,
+				1F720294275BCE52002B0B91 /* Entity */,
+				1F72029B275BCEA6002B0B91 /* View */,
+				1F72029A275BCEA3002B0B91 /* Presenter */,
+				1F720299275BCEA0002B0B91 /* Interactor */,
+			);
+			path = RecipesSearch;
+			sourceTree = "<group>";
+		};
+		1F720299275BCEA0002B0B91 /* Interactor */ = {
+			isa = PBXGroup;
+			children = (
+				1F7202D0275BD11C002B0B91 /* RecipesSearchInteractor.swift */,
+			);
+			path = Interactor;
+			sourceTree = "<group>";
+		};
+		1F72029A275BCEA3002B0B91 /* Presenter */ = {
+			isa = PBXGroup;
+			children = (
+				1F7202CB275BD0E2002B0B91 /* RecipesSearchPresenter.swift */,
+			);
+			path = Presenter;
+			sourceTree = "<group>";
+		};
+		1F72029B275BCEA6002B0B91 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				1F72029C275BCEE4002B0B91 /* Cells */,
+				1F7202C6275BD0B7002B0B91 /* RecipesSearchViewController.swift */,
+				1F7202E4275BD5F4002B0B91 /* RecipesSearchViewController.xib */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		1F72029C275BCEE4002B0B91 /* Cells */ = {
+			isa = PBXGroup;
+			children = (
+				1F72029F275BCF04002B0B91 /* RecipeCell */,
+				1F72029E275BCF01002B0B91 /* FilterCell */,
+				1F72029D275BCEF4002B0B91 /* SuggestedCell */,
+			);
+			path = Cells;
+			sourceTree = "<group>";
+		};
+		1F72029D275BCEF4002B0B91 /* SuggestedCell */ = {
+			isa = PBXGroup;
+			children = (
+				1F7202B7275BCFC4002B0B91 /* SuggestedCell.xib */,
+				1F7202BC275BCFE6002B0B91 /* SuggestedCell.swift */,
+			);
+			path = SuggestedCell;
+			sourceTree = "<group>";
+		};
+		1F72029E275BCF01002B0B91 /* FilterCell */ = {
+			isa = PBXGroup;
+			children = (
+				1F7202AD275BCF8B002B0B91 /* FilterCell.swift */,
+				1F7202B2275BCF9B002B0B91 /* FilterCell.xib */,
+			);
+			path = FilterCell;
+			sourceTree = "<group>";
+		};
+		1F72029F275BCF04002B0B91 /* RecipeCell */ = {
+			isa = PBXGroup;
+			children = (
+				1F7202A0275BCF29002B0B91 /* RecipeCell.swift */,
+				1F7202A8275BCF58002B0B91 /* RecipeCell.xib */,
+			);
+			path = RecipeCell;
 			sourceTree = "<group>";
 		};
 		47CC34C0E8D3945A92600749 /* Frameworks */ = {
@@ -313,7 +462,12 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1FAB9C5A275BDB980095B0EA /* Launch Screen.storyboard in Resources */,
+				1F7202E5275BD5F4002B0B91 /* RecipesSearchViewController.xib in Resources */,
+				1F7202B3275BCF9B002B0B91 /* FilterCell.xib in Resources */,
+				1F7202B8275BCFC4002B0B91 /* SuggestedCell.xib in Resources */,
 				1F7201D0275BB41B002B0B91 /* Assets.xcassets in Resources */,
+				1F7202A9275BCF58002B0B91 /* RecipeCell.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -458,13 +612,23 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1F7202C2275BD04C002B0B91 /* SearchModel.swift in Sources */,
 				1F720247275BC906002B0B91 /* AlamofireAdaptor.swift in Sources */,
 				1F720237275BC730002B0B91 /* UICollectionView.swift in Sources */,
+				1F7202AE275BCF8B002B0B91 /* FilterCell.swift in Sources */,
+				1F7202D1275BD11C002B0B91 /* RecipesSearchInteractor.swift in Sources */,
 				1F720232275BC723002B0B91 /* UIImageView.swift in Sources */,
 				1F720259275BC931002B0B91 /* CoreNetwork.swift in Sources */,
 				1F7201CB275BB41A002B0B91 /* ViewController.swift in Sources */,
+				1F7202A1275BCF29002B0B91 /* RecipeCell.swift in Sources */,
+				1F7202C7275BD0B7002B0B91 /* RecipesSearchViewController.swift in Sources */,
+				1F7202DB275BD18B002B0B91 /* RecipesSearchWireFrame.swift in Sources */,
+				1F7202E0275BD1CB002B0B91 /* RecipesSearchModule.swift in Sources */,
 				1F720254275BC922002B0B91 /* NetworkInterface.swift in Sources */,
 				1F7201C7275BB41A002B0B91 /* AppDelegate.swift in Sources */,
+				1F7202CC275BD0E2002B0B91 /* RecipesSearchPresenter.swift in Sources */,
+				1F7202BD275BCFE6002B0B91 /* SuggestedCell.swift in Sources */,
+				1F7202D6275BD151002B0B91 /* SortedSuggestions.swift in Sources */,
 				1F72024F275BC913002B0B91 /* HostService.swift in Sources */,
 				1F720227275BC70E002B0B91 /* UITableView.swift in Sources */,
 			);
