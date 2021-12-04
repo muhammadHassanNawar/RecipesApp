@@ -10,7 +10,6 @@
 		1F7201C7275BB41A002B0B91 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7201C6275BB41A002B0B91 /* AppDelegate.swift */; };
 		1F7201CB275BB41A002B0B91 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7201CA275BB41A002B0B91 /* ViewController.swift */; };
 		1F7201D0275BB41B002B0B91 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1F7201CF275BB41B002B0B91 /* Assets.xcassets */; };
-		1F7201D3275BB41B002B0B91 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1F7201D1275BB41B002B0B91 /* LaunchScreen.storyboard */; };
 		1F7201DE275BB41B002B0B91 /* RecipesAppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7201DD275BB41B002B0B91 /* RecipesAppTests.swift */; };
 		1F7201E9275BB41B002B0B91 /* RecipesAppUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7201E8275BB41B002B0B91 /* RecipesAppUITests.swift */; };
 		1F720227275BC70E002B0B91 /* UITableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F720226275BC70E002B0B91 /* UITableView.swift */; };
@@ -47,7 +46,6 @@
 		1F7201C6275BB41A002B0B91 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		1F7201CA275BB41A002B0B91 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
 		1F7201CF275BB41B002B0B91 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		1F7201D2275BB41B002B0B91 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		1F7201D4275BB41B002B0B91 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		1F7201D9275BB41B002B0B91 /* RecipesAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RecipesAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1F7201DD275BB41B002B0B91 /* RecipesAppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipesAppTests.swift; sourceTree = "<group>"; };
@@ -167,7 +165,6 @@
 			children = (
 				1F7201C6275BB41A002B0B91 /* AppDelegate.swift */,
 				1F7201CF275BB41B002B0B91 /* Assets.xcassets */,
-				1F7201D1275BB41B002B0B91 /* LaunchScreen.storyboard */,
 				1F7201D4275BB41B002B0B91 /* Info.plist */,
 			);
 			path = Resources;
@@ -218,7 +215,7 @@
 				1F7201BF275BB41A002B0B91 /* Sources */,
 				1F7201C0275BB41A002B0B91 /* Frameworks */,
 				1F7201C1275BB41A002B0B91 /* Resources */,
-				E56D6E90ED854F7FC7387C14 /* [CP] Embed Pods Frameworks */,
+				97737A9E1871691D883F4708 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -237,7 +234,7 @@
 				1F7201D5275BB41B002B0B91 /* Sources */,
 				1F7201D6275BB41B002B0B91 /* Frameworks */,
 				1F7201D7275BB41B002B0B91 /* Resources */,
-				D7CE94963B6B37BDA66536F3 /* [CP] Embed Pods Frameworks */,
+				9A5332A76FEF45A8DF30F738 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -257,7 +254,7 @@
 				1F7201E0275BB41B002B0B91 /* Sources */,
 				1F7201E1275BB41B002B0B91 /* Frameworks */,
 				1F7201E2275BB41B002B0B91 /* Resources */,
-				2D5DEA2FBCF05F7ADBD1EF39 /* [CP] Embed Pods Frameworks */,
+				D97F8E53E63FAB1CF2EA3AD6 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -316,7 +313,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1F7201D3275BB41B002B0B91 /* LaunchScreen.storyboard in Resources */,
 				1F7201D0275BB41B002B0B91 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -360,23 +356,6 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		2D5DEA2FBCF05F7ADBD1EF39 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-RecipesApp-RecipesAppUITests/Pods-RecipesApp-RecipesAppUITests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-RecipesApp-RecipesAppUITests/Pods-RecipesApp-RecipesAppUITests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-RecipesApp-RecipesAppUITests/Pods-RecipesApp-RecipesAppUITests-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
 		60E3574C479E2FE01A339EFA /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -397,6 +376,40 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		97737A9E1871691D883F4708 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-RecipesApp/Pods-RecipesApp-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-RecipesApp/Pods-RecipesApp-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-RecipesApp/Pods-RecipesApp-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		9A5332A76FEF45A8DF30F738 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-RecipesAppTests/Pods-RecipesAppTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-RecipesAppTests/Pods-RecipesAppTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-RecipesAppTests/Pods-RecipesAppTests-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		CBC2576A3E8347D0026D6384 /* [CP] Check Pods Manifest.lock */ = {
@@ -421,38 +434,21 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		D7CE94963B6B37BDA66536F3 /* [CP] Embed Pods Frameworks */ = {
+		D97F8E53E63FAB1CF2EA3AD6 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-RecipesAppTests/Pods-RecipesAppTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-RecipesApp-RecipesAppUITests/Pods-RecipesApp-RecipesAppUITests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-RecipesAppTests/Pods-RecipesAppTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-RecipesApp-RecipesAppUITests/Pods-RecipesApp-RecipesAppUITests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-RecipesAppTests/Pods-RecipesAppTests-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		E56D6E90ED854F7FC7387C14 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-RecipesApp/Pods-RecipesApp-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-RecipesApp/Pods-RecipesApp-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-RecipesApp/Pods-RecipesApp-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-RecipesApp-RecipesAppUITests/Pods-RecipesApp-RecipesAppUITests-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -504,17 +500,6 @@
 			targetProxy = 1F7201E5275BB41B002B0B91 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
-
-/* Begin PBXVariantGroup section */
-		1F7201D1275BB41B002B0B91 /* LaunchScreen.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				1F7201D2275BB41B002B0B91 /* Base */,
-			);
-			name = LaunchScreen.storyboard;
-			sourceTree = "<group>";
-		};
-/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		1F7201EB275BB41B002B0B91 /* Debug */ = {
