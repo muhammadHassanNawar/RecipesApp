@@ -12,16 +12,22 @@ protocol SearchView: AnyObject {
     func showSearchResults(with results: [RecipeData])
     func hideLoadingView()
     func showLoadingView()
+    func showSuggestion()
+    func hideSuggestion()
+    func dismissSuggestionView()
     func dismissKeyboard()
     func removeSearchbarText()
     func updateSearchBarText(text: String)
-    func updateFilterList(filters: [SearchType])
+    func updateSortedSuggestionsList(with sortedSuggestions: [String])
+    func updateFilterList(with filters: [SearchType])
 }
 
 class RecipesSearchViewController: UIViewController {
     // MARK: - Properties And Outlets
     var presenter: RecipesSearchPresenter?
     private var recipes: [RecipeData] = []
+    private var sortedSuggestions: [String] = []
+    private let suggestionCellHeight = 37
     private let filtrCellHeight = 60.0
     private let filtrCellWidth = 150.0
     private var filters: [SearchType] = []
@@ -38,20 +44,45 @@ class RecipesSearchViewController: UIViewController {
             setupTableView(RecipesTableView, RecipeCell.self)
         }
     }
+    @IBOutlet weak var suggestionsBackgroundView: UIView!
+    @IBOutlet weak var suggestionTableViewHeight: NSLayoutConstraint!
+    @IBOutlet weak var suggestionTableView: UITableView! {
+        didSet {
+            setupTableView(suggestionTableView, SuggestedCell.self)
+        }
+    }
     
     // MARK: - Lifecycle Methods
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = "Recipes Search"
-        setupSearchBar()
         self.setupNavigationBar()
+        setupSearchBar()
+        handleTapOnSuggestionsBackgroundView()
         presenter?.viewDidLoad()
+    }
+    
+    // MARK: - handle Suggestion List Height Based On The Suggestions Amount
+    private func updateSuggestionTableViewHeight() {
+        self.suggestionTableViewHeight.constant = CGFloat((self.sortedSuggestions.count * suggestionCellHeight))
+        self.view.layoutIfNeeded()
+        self.suggestionTableView.reloadData()
+    }
+    
+    // MARK: - handle Tap On Background View To Dismiss Suggestions List View
+    private func handleTapOnSuggestionsBackgroundView() {
+        let tap = UITapGestureRecognizer(target: self, action: #selector(self.handleTapOnSuggestionsBackgroundView(_:)))
+        suggestionsBackgroundView.addGestureRecognizer(tap)
+    }
+    
+    @objc private func handleTapOnSuggestionsBackgroundView(_ sender: UITapGestureRecognizer? = nil) {
+        presenter?.tapOnSuggestionsBackgroundView()
     }
 }
 
 // MARK: - UI Search Bar Setup And Delegate
 extension RecipesSearchViewController: UISearchBarDelegate {
-    func setupSearchBar() {
+    private func setupSearchBar() {
         searchTermsField.delegate = self
         searchTermsField.barTintColor = UIColor.clear
         if #available(iOS 13.0, *) {
@@ -83,12 +114,49 @@ extension RecipesSearchViewController: UISearchBarDelegate {
     func searchBarCancelButtonClicked(_ searchBar: UISearchBar) {
         presenter?.searchBarCancelButtonClicked()
     }
+    
+    func searchBarShouldBeginEditing(_ searchBar: UISearchBar) -> Bool {
+        if (searchBar.text == "") {
+            presenter?.searchBarBeginEditing()
+        }
+        return true
+    }
+    
+    func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
+        if searchText.isEmpty {
+            presenter?.searchBarBeginEditing()
+        }else {
+            presenter?.searchBarTextDidChange(searchText: searchText)
+        }
+    }
 }
 
 // MARK: - View Protocol
 extension RecipesSearchViewController: SearchView {
-    func updateFilterList(filters: [SearchType]) {
+    func updateFilterList(with filters: [SearchType]) {
         self.filters = filters
+    }
+    
+    func hideSuggestion() {
+        self.suggestionsBackgroundView.isHidden = true
+        self.suggestionTableView.isHidden = true
+    }
+    
+    func dismissSuggestionView() {
+        self.suggestionsBackgroundView.isHidden = true
+        self.suggestionTableView.isHidden = true
+        self.searchTermsField.resignFirstResponder()
+    }
+    
+    func showSuggestion() {
+        self.suggestionsBackgroundView.isHidden = false
+        self.suggestionTableView.isHidden = false
+        self.updateSuggestionTableViewHeight()
+        self.suggestionTableView.scroll(to: .top, animated: false)
+    }
+    
+    func updateSortedSuggestionsList(with sortedSuggestions: [String]) {
+        self.sortedSuggestions = sortedSuggestions
     }
     
     func updateSearchBarText(text: String) {
@@ -121,34 +189,67 @@ extension RecipesSearchViewController: SearchView {
     }
 }
 
-// MARK: - UITableView Data Source
+// MARK: - UITableView Data Source And Delegate
 extension RecipesSearchViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return recipes.count
+        switch tableView {
+        case RecipesTableView:
+            return recipes.count
+        case suggestionTableView:
+            return sortedSuggestions.count
+        default:
+            return 0
+        }
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        return getConfiguredRecipeCell(tableView: tableView, for: indexPath)
+        switch tableView {
+        case RecipesTableView:
+            return getConfiguredRecipeCell(tableView: tableView, for: indexPath)
+        case suggestionTableView:
+            return getConfiguredSortedSuggestionCell(tableView: tableView, for: indexPath)
+        default:
+            return UITableViewCell()
+        }
     }
     
     func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
-        if indexPath.row == (recipes.count) - 1 {
-            presenter?.didScrollToLast()
+        switch tableView {
+        case RecipesTableView:
+            if indexPath.row == (recipes.count) - 1 {
+                presenter?.didScrollToLast()
+            }
+        default:
+            return
         }
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        presenter?.didSelectRowInRecipesTable(index: indexPath.row)
+        switch tableView {
+        case RecipesTableView:
+            presenter?.didSelectRowInRecipesTable(index: indexPath.row)
+        case suggestionTableView:
+            presenter?.didSelectRowInSortedSuggestionsTable(index: indexPath.row)
+        default:
+            return
+        }
     }
     
-    func getConfiguredRecipeCell(tableView: UITableView, for index: IndexPath) -> UITableViewCell {
+    private func getConfiguredRecipeCell(tableView: UITableView, for index: IndexPath) -> UITableViewCell {
         let recipe = recipes[index.row].recipe
         let cell: RecipeCell? = tableView.dequeueReusableCell(for: index)
         cell?.configure(recipe)
         return cell ?? UITableViewCell()
     }
     
-    func setupTableView(_ tableView: UITableView,_ cellType: UITableViewCell.Type) {
+    private func getConfiguredSortedSuggestionCell(tableView: UITableView, for index: IndexPath) -> UITableViewCell {
+        let suggestion = sortedSuggestions[index.row]
+        let cell: SuggestedCell? = tableView.dequeueReusableCell(for: index)
+        cell?.configure(suggestion)
+        return cell ?? UITableViewCell()
+    }
+    
+    private func setupTableView(_ tableView: UITableView,_ cellType: UITableViewCell.Type) {
         tableView.delegate = self
         tableView.dataSource = self
         tableView.keyboardDismissMode = .onDrag
@@ -157,6 +258,7 @@ extension RecipesSearchViewController: UITableViewDataSource, UITableViewDelegat
     }
 }
 
+// MARK: - UICollectionView Data Source And Delegate
 extension RecipesSearchViewController: UICollectionViewDelegate, UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         return filters.count
@@ -177,7 +279,7 @@ extension RecipesSearchViewController: UICollectionViewDelegate, UICollectionVie
         presenter?.didSelectFilter(searchType: filters[indexPath.item], searchText: searchTermsField.text ?? "")
     }
     
-    func setupCollectionView() {
+    private func setupCollectionView() {
         filterCollectionView.delegate = self
         filterCollectionView.dataSource = self
         filterCollectionView.backgroundColor = UIColor.clear
@@ -188,8 +290,9 @@ extension RecipesSearchViewController: UICollectionViewDelegate, UICollectionVie
     }
 }
 
+// MARK: - UICollectionViewDelegateFlowLayout
 extension RecipesSearchViewController: UICollectionViewDelegateFlowLayout{
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
-        return CGSize(width: filtrCellWidth , height: filtrCellHeight)
+        return CGSize(width: filtrCellWidth, height: filtrCellHeight)
     }
 }

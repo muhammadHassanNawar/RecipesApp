@@ -11,10 +11,15 @@ protocol SearchPresenterProtocol: AnyObject {
     func didPressSearch(searchText: String)
     func didClickKeyboardCancelButton()
     func searchBarCancelButtonClicked()
+    func searchBarBeginEditing()
+    func searchBarTextDidChange(searchText: String)
     func didScrollToLast()
+    func viewDidLoad()
+    func tapOnSuggestionsBackgroundView()
+    func didSelectRowInRecipesTable(index: Int)
+    func didSelectRowInSortedSuggestionsTable(index: Int)
     func didSelectFilter(searchType: SearchType, searchText: String)
     func searchBySpecificText(text: String)
-    func viewDidLoad()
 }
 
 class RecipesSearchPresenter {
@@ -25,7 +30,6 @@ class RecipesSearchPresenter {
     private var isLoading = false
     private var areThereMoreRecipes = true
     private var startFrom = 0
-    private var availableAmountOfRecipes = true
     private var searchText = ""
     private var recipesModels: [RecipeData] = []
     private var sortedSuggestions: [String] = []
@@ -58,9 +62,15 @@ class RecipesSearchPresenter {
                     self?.view.showMessage(text: error)
                 }
             } else if let result = result {
-                self?.availableAmountOfRecipes = result.more
+                self?.areThereMoreRecipes = result.more
                 self?.didLoadRecipes(models: result.hits, startFrom: startFrom)
             }
+        }
+    }
+    
+    private func addSuggestionToSortedSuggestions(name: String) {
+        interactor?.addSuggestionToSortedSuggestions(name: name) { [weak self] _ in
+            self?.loadSortedSuggestions()
         }
     }
     
@@ -76,9 +86,12 @@ class RecipesSearchPresenter {
         }
     }
     
-    private func showRecipeDetails(index: Int) {
-        let recipe = recipesModels[index].recipe
-        wireFrame.showRecipeDetails(recipe: recipe)
+    private func loadSortedSuggestions() {
+        interactor?.loadSortedSuggestions { [weak self] suggestions in
+            guard let suggestions = suggestions else { return }
+            self?.sortedSuggestions = suggestions
+            self?.view.updateSortedSuggestionsList(with: suggestions)
+        }
     }
     
     /// Take array of recipes to organize recipes and check if there is no more
@@ -94,9 +107,11 @@ class RecipesSearchPresenter {
                 self.view.showMessage(text: "No search results for \(searchText) in \(selectedFilterType.identifier) categories")
                 return
             }
+            addSuggestionToSortedSuggestions(name: searchText)
+            loadSortedSuggestions()
             self.recipesModels = models
         } else {
-            if models.isEmpty && availableAmountOfRecipes == false {
+            if models.isEmpty && areThereMoreRecipes == false {
                 
                 areThereMoreRecipes = false
             }else{
@@ -111,10 +126,29 @@ class RecipesSearchPresenter {
 
 // MARK: - Presenter Protocol methods
 extension RecipesSearchPresenter: SearchPresenterProtocol {
-    func viewDidLoad() {
-        self.view.updateFilterList(filters: self.filters)
+    func tapOnSuggestionsBackgroundView() {
+        self.view.dismissSuggestionView()
     }
     
+    func viewDidLoad() {
+        loadSortedSuggestions()
+        self.view.updateFilterList(with: self.filters)
+    }
+    
+    func searchBarTextDidChange(searchText: String) {
+        self.view.hideSuggestion()
+        self.searchText = searchText
+        validateSearchText(searchText)
+    }
+    
+    func searchBarBeginEditing() {
+        loadSortedSuggestions()
+        self.view.showSuggestion()
+    }
+    func didSelectRowInSortedSuggestionsTable(index: Int) {
+        searchBySpecificText(text: sortedSuggestions[index])
+        self.view.hideSuggestion()
+    }
     func searchBySpecificText(text: String) {
         self.view.updateSearchBarText(text: text)
         self.searchText = text
@@ -158,7 +192,7 @@ extension RecipesSearchPresenter: SearchPresenterProtocol {
     }
     
     func didScrollToLast() {
-        // Check if no loading document request fetch or if we not reatch last elelment in search
+        // Check if no loading recipes request fetch or if we not reach last elelment in search
         guard !isLoading && areThereMoreRecipes else { return }
         view.showLoadingView()
         self.startFrom = startFrom + 10
@@ -173,6 +207,6 @@ extension RecipesSearchPresenter: SearchPresenterProtocol {
     }
     
     func didSelectRowInRecipesTable(index: Int) {
-        self.showRecipeDetails(index: index)
+        print("selected")
     }
 }

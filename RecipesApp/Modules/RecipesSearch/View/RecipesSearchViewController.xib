@@ -15,6 +15,9 @@
                 <outlet property="filterCollectionView" destination="8P4-Iy-CoT" id="yQx-6W-Wni"/>
                 <outlet property="loadingView" destination="DpL-bV-sAj" id="k8k-r7-YXr"/>
                 <outlet property="searchTermsField" destination="ccu-sd-qOA" id="27T-46-WFM"/>
+                <outlet property="suggestionTableView" destination="hfV-jT-W42" id="3IO-cn-8il"/>
+                <outlet property="suggestionTableViewHeight" destination="PZr-E3-V3q" id="OWd-9S-DAr"/>
+                <outlet property="suggestionsBackgroundView" destination="23Y-uM-N6Q" id="s8R-tP-lwR"/>
                 <outlet property="view" destination="ZLB-T8-Bbt" id="hdL-uF-8p0"/>
             </connections>
         </placeholder>
@@ -23,6 +26,11 @@
             <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
             <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMaxX="YES" flexibleMinY="YES" heightSizable="YES" flexibleMaxY="YES"/>
             <subviews>
+                <tableView clipsSubviews="YES" tag="1" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="enn-8n-Uq0">
+                    <rect key="frame" x="0.0" y="160" width="414" height="702"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <color key="separatorColor" white="0.66666666669999997" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </tableView>
                 <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="8P4-Iy-CoT">
                     <rect key="frame" x="0.0" y="100" width="414" height="60"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -36,10 +44,16 @@
                         <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
                     </collectionViewFlowLayout>
                 </collectionView>
-                <tableView clipsSubviews="YES" tag="1" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="enn-8n-Uq0">
-                    <rect key="frame" x="0.0" y="160" width="414" height="702"/>
-                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                    <color key="separatorColor" white="0.66666666669999997" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="23Y-uM-N6Q">
+                    <rect key="frame" x="0.0" y="100" width="414" height="796"/>
+                    <color key="backgroundColor" white="1" alpha="0.61906035960000005" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+                <tableView hidden="YES" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="hfV-jT-W42">
+                    <rect key="frame" x="0.0" y="100" width="414" height="120"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="120" id="PZr-E3-V3q"/>
+                    </constraints>
                 </tableView>
                 <searchBar contentMode="redraw" text="" placeholder="Search .." translucent="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ccu-sd-qOA">
                     <rect key="frame" x="0.0" y="44" width="414" height="56"/>
@@ -65,16 +79,23 @@
             <viewLayoutGuide key="safeArea" id="PuZ-bu-DnS"/>
             <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
+                <constraint firstItem="hfV-jT-W42" firstAttribute="leading" secondItem="PuZ-bu-DnS" secondAttribute="leading" id="0pB-Rx-VWB"/>
+                <constraint firstAttribute="trailing" secondItem="hfV-jT-W42" secondAttribute="trailing" id="3bN-uG-43h"/>
                 <constraint firstItem="enn-8n-Uq0" firstAttribute="bottom" secondItem="PuZ-bu-DnS" secondAttribute="bottom" id="6zE-cY-X1X"/>
                 <constraint firstItem="PuZ-bu-DnS" firstAttribute="trailing" secondItem="8P4-Iy-CoT" secondAttribute="trailing" id="7e5-bI-ZIS"/>
+                <constraint firstItem="23Y-uM-N6Q" firstAttribute="leading" secondItem="PuZ-bu-DnS" secondAttribute="leading" id="9e6-SJ-EqM"/>
+                <constraint firstAttribute="trailing" secondItem="23Y-uM-N6Q" secondAttribute="trailing" id="Bgn-70-chC"/>
                 <constraint firstItem="enn-8n-Uq0" firstAttribute="leading" secondItem="PuZ-bu-DnS" secondAttribute="leading" id="Evj-Y3-ffq"/>
                 <constraint firstItem="enn-8n-Uq0" firstAttribute="top" secondItem="8P4-Iy-CoT" secondAttribute="bottom" id="Fpa-hi-Tg6"/>
                 <constraint firstItem="ccu-sd-qOA" firstAttribute="trailing" secondItem="PuZ-bu-DnS" secondAttribute="trailing" id="HEB-3E-GWW"/>
                 <constraint firstItem="DpL-bV-sAj" firstAttribute="centerX" secondItem="ZLB-T8-Bbt" secondAttribute="centerX" id="HG7-5A-ijn"/>
                 <constraint firstItem="DpL-bV-sAj" firstAttribute="centerY" secondItem="ZLB-T8-Bbt" secondAttribute="centerY" id="O1l-Lx-uMW"/>
                 <constraint firstItem="enn-8n-Uq0" firstAttribute="trailing" secondItem="PuZ-bu-DnS" secondAttribute="trailing" id="Wrq-37-2IV"/>
+                <constraint firstItem="hfV-jT-W42" firstAttribute="top" secondItem="ccu-sd-qOA" secondAttribute="bottom" id="XWw-88-iJd"/>
                 <constraint firstItem="ccu-sd-qOA" firstAttribute="leading" secondItem="PuZ-bu-DnS" secondAttribute="leading" id="afK-dB-XkM"/>
+                <constraint firstItem="23Y-uM-N6Q" firstAttribute="top" secondItem="ccu-sd-qOA" secondAttribute="bottom" id="fWi-xA-g5W"/>
                 <constraint firstItem="8P4-Iy-CoT" firstAttribute="leading" secondItem="PuZ-bu-DnS" secondAttribute="leading" id="gY4-IU-Cxg"/>
+                <constraint firstAttribute="bottom" secondItem="23Y-uM-N6Q" secondAttribute="bottom" id="m3v-Pm-VDV"/>
                 <constraint firstItem="ccu-sd-qOA" firstAttribute="top" secondItem="PuZ-bu-DnS" secondAttribute="top" id="qG4-2r-zr3"/>
                 <constraint firstItem="8P4-Iy-CoT" firstAttribute="top" secondItem="ccu-sd-qOA" secondAttribute="bottom" id="u6m-Qa-jJX"/>
             </constraints>

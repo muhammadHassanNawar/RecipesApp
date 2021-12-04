@@ -7,6 +7,7 @@
 
 import UIKit
 
+// MARK: - Main wireFrame Protocol method to navigate to recipe details
 class SearchWireFrame {
-     var parentNavigationController: UINavigationController?
+    var parentNavigationController: UINavigationController?
 }

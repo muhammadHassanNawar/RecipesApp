@@ -9,10 +9,11 @@ import Foundation
 
 protocol RecipesSearchInteractorProtocol {
     func LoadRecipes(searchType: SearchType, startFrom: Int, searchText: String, completionHundler: @escaping (SearchResult?, String?) -> Void)
+    func loadSortedSuggestions(completion: @escaping ([String]?) -> Void)
+    func addSuggestionToSortedSuggestions(name: String, completion: @escaping (String) -> Void)
 }
 
 class RecipesSearchInteractor {
-    private let limit = 100
     private let coreNetwork: CoreNetworkProtocol
     private var entity = SortedSuggestions.shared
     
@@ -23,6 +24,14 @@ class RecipesSearchInteractor {
 }
 // MARK: - Interactor Protocol methods
 extension RecipesSearchInteractor: RecipesSearchInteractorProtocol {
+    func addSuggestionToSortedSuggestions(name: String, completion: @escaping (String) -> Void) {
+        entity.addSuggestionToSortedSuggestions(name: name, completion: completion)
+    }
+    
+    func loadSortedSuggestions(completion: @escaping ([String]?) -> Void) {
+        entity.loadSortedSuggestions(completion: completion)
+    }
+    
     /// load recipes from API
     /// - Parameters:
     ///   - searchText: Name we need to search for
