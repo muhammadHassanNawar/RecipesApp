@@ -1,0 +1,26 @@
+PODS:
+  - Alamofire (5.4.4)
+  - Mockit (1.5.0)
+  - SDWebImage (5.12.1):
+    - SDWebImage/Core (= 5.12.1)
+  - SDWebImage/Core (5.12.1)
+
+DEPENDENCIES:
+  - Alamofire
+  - Mockit (= 1.5.0)
+  - SDWebImage
+
+SPEC REPOS:
+  trunk:
+    - Alamofire
+    - Mockit
+    - SDWebImage
+
+SPEC CHECKSUMS:
+  Alamofire: f3b09a368f1582ab751b3fff5460276e0d2cf5c9
+  Mockit: 09492d654a2945096603d76ea77b131bdcfb2233
+  SDWebImage: 4dc3e42d9ec0c1028b960a33ac6b637bb432207b
+
+PODFILE CHECKSUM: 515a9665787b671d39451b0996078ab0ab9df7d0
+
+COCOAPODS: 1.11.2

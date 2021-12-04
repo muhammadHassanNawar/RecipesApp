@@ -1,0 +1,806 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 51;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1F7201C7275BB41A002B0B91 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7201C6275BB41A002B0B91 /* AppDelegate.swift */; };
+		1F7201CB275BB41A002B0B91 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7201CA275BB41A002B0B91 /* ViewController.swift */; };
+		1F7201D0275BB41B002B0B91 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1F7201CF275BB41B002B0B91 /* Assets.xcassets */; };
+		1F7201D3275BB41B002B0B91 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1F7201D1275BB41B002B0B91 /* LaunchScreen.storyboard */; };
+		1F7201DE275BB41B002B0B91 /* RecipesAppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7201DD275BB41B002B0B91 /* RecipesAppTests.swift */; };
+		1F7201E9275BB41B002B0B91 /* RecipesAppUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7201E8275BB41B002B0B91 /* RecipesAppUITests.swift */; };
+		1F720227275BC70E002B0B91 /* UITableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F720226275BC70E002B0B91 /* UITableView.swift */; };
+		1F720232275BC723002B0B91 /* UIImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F720231275BC723002B0B91 /* UIImageView.swift */; };
+		1F720237275BC730002B0B91 /* UICollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F720236275BC730002B0B91 /* UICollectionView.swift */; };
+		1F720247275BC906002B0B91 /* AlamofireAdaptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F720246275BC906002B0B91 /* AlamofireAdaptor.swift */; };
+		1F72024F275BC913002B0B91 /* HostService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F72024E275BC913002B0B91 /* HostService.swift */; };
+		1F720254275BC922002B0B91 /* NetworkInterface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F720253275BC922002B0B91 /* NetworkInterface.swift */; };
+		1F720259275BC931002B0B91 /* CoreNetwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F720258275BC931002B0B91 /* CoreNetwork.swift */; };
+		803E67F59CC728BE69DA4897 /* Pods_RecipesAppTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DE5CA7EDAAF067C004DB9B83 /* Pods_RecipesAppTests.framework */; };
+		C170C1A38607E884FDC16F36 /* Pods_RecipesApp_RecipesAppUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E6A2AF29D58E72F08F35BBA8 /* Pods_RecipesApp_RecipesAppUITests.framework */; };
+		E769EE16A257341057FCC03C /* Pods_RecipesApp.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D56C47F9F31BEC72F63D6D0F /* Pods_RecipesApp.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1F7201DA275BB41B002B0B91 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1F7201BB275BB41A002B0B91 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1F7201C2275BB41A002B0B91;
+			remoteInfo = RecipesApp;
+		};
+		1F7201E5275BB41B002B0B91 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1F7201BB275BB41A002B0B91 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1F7201C2275BB41A002B0B91;
+			remoteInfo = RecipesApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1F7201C3275BB41A002B0B91 /* RecipesApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RecipesApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1F7201C6275BB41A002B0B91 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		1F7201CA275BB41A002B0B91 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		1F7201CF275BB41B002B0B91 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1F7201D2275BB41B002B0B91 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		1F7201D4275BB41B002B0B91 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		1F7201D9275BB41B002B0B91 /* RecipesAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RecipesAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1F7201DD275BB41B002B0B91 /* RecipesAppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipesAppTests.swift; sourceTree = "<group>"; };
+		1F7201DF275BB41B002B0B91 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		1F7201E4275BB41B002B0B91 /* RecipesAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RecipesAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1F7201E8275BB41B002B0B91 /* RecipesAppUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipesAppUITests.swift; sourceTree = "<group>"; };
+		1F7201EA275BB41B002B0B91 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		1F720226275BC70E002B0B91 /* UITableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITableView.swift; sourceTree = "<group>"; };
+		1F720231275BC723002B0B91 /* UIImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIImageView.swift; sourceTree = "<group>"; };
+		1F720236275BC730002B0B91 /* UICollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UICollectionView.swift; sourceTree = "<group>"; };
+		1F720246275BC906002B0B91 /* AlamofireAdaptor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlamofireAdaptor.swift; sourceTree = "<group>"; };
+		1F72024E275BC913002B0B91 /* HostService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostService.swift; sourceTree = "<group>"; };
+		1F720253275BC922002B0B91 /* NetworkInterface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkInterface.swift; sourceTree = "<group>"; };
+		1F720258275BC931002B0B91 /* CoreNetwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreNetwork.swift; sourceTree = "<group>"; };
+		2672AABB4D3B89D96494F199 /* Pods-RecipesApp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RecipesApp.release.xcconfig"; path = "Target Support Files/Pods-RecipesApp/Pods-RecipesApp.release.xcconfig"; sourceTree = "<group>"; };
+		2BFDCAB962F84ACC9A0A37DA /* Pods-RecipesAppTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RecipesAppTests.release.xcconfig"; path = "Target Support Files/Pods-RecipesAppTests/Pods-RecipesAppTests.release.xcconfig"; sourceTree = "<group>"; };
+		C185946ECCB03D093B61B3D0 /* Pods-RecipesApp.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RecipesApp.debug.xcconfig"; path = "Target Support Files/Pods-RecipesApp/Pods-RecipesApp.debug.xcconfig"; sourceTree = "<group>"; };
+		C4B44367621D651DE658F1B2 /* Pods-RecipesApp-RecipesAppUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RecipesApp-RecipesAppUITests.debug.xcconfig"; path = "Target Support Files/Pods-RecipesApp-RecipesAppUITests/Pods-RecipesApp-RecipesAppUITests.debug.xcconfig"; sourceTree = "<group>"; };
+		D56C47F9F31BEC72F63D6D0F /* Pods_RecipesApp.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RecipesApp.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		DE5CA7EDAAF067C004DB9B83 /* Pods_RecipesAppTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RecipesAppTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		E6A2AF29D58E72F08F35BBA8 /* Pods_RecipesApp_RecipesAppUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RecipesApp_RecipesAppUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		ED5DA3CDFFBE24431D882420 /* Pods-RecipesAppTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RecipesAppTests.debug.xcconfig"; path = "Target Support Files/Pods-RecipesAppTests/Pods-RecipesAppTests.debug.xcconfig"; sourceTree = "<group>"; };
+		EDAA2FF8BB2BA07E43FA2B30 /* Pods-RecipesApp-RecipesAppUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RecipesApp-RecipesAppUITests.release.xcconfig"; path = "Target Support Files/Pods-RecipesApp-RecipesAppUITests/Pods-RecipesApp-RecipesAppUITests.release.xcconfig"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1F7201C0275BB41A002B0B91 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E769EE16A257341057FCC03C /* Pods_RecipesApp.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1F7201D6275BB41B002B0B91 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				803E67F59CC728BE69DA4897 /* Pods_RecipesAppTests.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1F7201E1275BB41B002B0B91 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C170C1A38607E884FDC16F36 /* Pods_RecipesApp_RecipesAppUITests.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1F7201BA275BB41A002B0B91 = {
+			isa = PBXGroup;
+			children = (
+				1F7201C5275BB41A002B0B91 /* RecipesApp */,
+				1F7201DC275BB41B002B0B91 /* RecipesAppTests */,
+				1F7201E7275BB41B002B0B91 /* RecipesAppUITests */,
+				1F7201C4275BB41A002B0B91 /* Products */,
+				596E2B2A761DACB9A34DF093 /* Pods */,
+				47CC34C0E8D3945A92600749 /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		1F7201C4275BB41A002B0B91 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1F7201C3275BB41A002B0B91 /* RecipesApp.app */,
+				1F7201D9275BB41B002B0B91 /* RecipesAppTests.xctest */,
+				1F7201E4275BB41B002B0B91 /* RecipesAppUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1F7201C5275BB41A002B0B91 /* RecipesApp */ = {
+			isa = PBXGroup;
+			children = (
+				1F720225275BC6EC002B0B91 /* Extensions */,
+				1F720224275BC6E9002B0B91 /* Resources */,
+				1F720223275BC6E5002B0B91 /* Network */,
+			);
+			path = RecipesApp;
+			sourceTree = "<group>";
+		};
+		1F7201DC275BB41B002B0B91 /* RecipesAppTests */ = {
+			isa = PBXGroup;
+			children = (
+				1F7201DD275BB41B002B0B91 /* RecipesAppTests.swift */,
+				1F7201DF275BB41B002B0B91 /* Info.plist */,
+			);
+			path = RecipesAppTests;
+			sourceTree = "<group>";
+		};
+		1F7201E7275BB41B002B0B91 /* RecipesAppUITests */ = {
+			isa = PBXGroup;
+			children = (
+				1F7201E8275BB41B002B0B91 /* RecipesAppUITests.swift */,
+				1F7201EA275BB41B002B0B91 /* Info.plist */,
+			);
+			path = RecipesAppUITests;
+			sourceTree = "<group>";
+		};
+		1F720223275BC6E5002B0B91 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				1F720246275BC906002B0B91 /* AlamofireAdaptor.swift */,
+				1F72024E275BC913002B0B91 /* HostService.swift */,
+				1F720253275BC922002B0B91 /* NetworkInterface.swift */,
+				1F720258275BC931002B0B91 /* CoreNetwork.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		1F720224275BC6E9002B0B91 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				1F7201C6275BB41A002B0B91 /* AppDelegate.swift */,
+				1F7201CF275BB41B002B0B91 /* Assets.xcassets */,
+				1F7201D1275BB41B002B0B91 /* LaunchScreen.storyboard */,
+				1F7201D4275BB41B002B0B91 /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		1F720225275BC6EC002B0B91 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				1F7201CA275BB41A002B0B91 /* ViewController.swift */,
+				1F720226275BC70E002B0B91 /* UITableView.swift */,
+				1F720231275BC723002B0B91 /* UIImageView.swift */,
+				1F720236275BC730002B0B91 /* UICollectionView.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		47CC34C0E8D3945A92600749 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				D56C47F9F31BEC72F63D6D0F /* Pods_RecipesApp.framework */,
+				E6A2AF29D58E72F08F35BBA8 /* Pods_RecipesApp_RecipesAppUITests.framework */,
+				DE5CA7EDAAF067C004DB9B83 /* Pods_RecipesAppTests.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		596E2B2A761DACB9A34DF093 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				C185946ECCB03D093B61B3D0 /* Pods-RecipesApp.debug.xcconfig */,
+				2672AABB4D3B89D96494F199 /* Pods-RecipesApp.release.xcconfig */,
+				C4B44367621D651DE658F1B2 /* Pods-RecipesApp-RecipesAppUITests.debug.xcconfig */,
+				EDAA2FF8BB2BA07E43FA2B30 /* Pods-RecipesApp-RecipesAppUITests.release.xcconfig */,
+				ED5DA3CDFFBE24431D882420 /* Pods-RecipesAppTests.debug.xcconfig */,
+				2BFDCAB962F84ACC9A0A37DA /* Pods-RecipesAppTests.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1F7201C2275BB41A002B0B91 /* RecipesApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1F7201ED275BB41B002B0B91 /* Build configuration list for PBXNativeTarget "RecipesApp" */;
+			buildPhases = (
+				1E4B32BBB90A986A91EE79F9 /* [CP] Check Pods Manifest.lock */,
+				1F7201BF275BB41A002B0B91 /* Sources */,
+				1F7201C0275BB41A002B0B91 /* Frameworks */,
+				1F7201C1275BB41A002B0B91 /* Resources */,
+				E56D6E90ED854F7FC7387C14 /* [CP] Embed Pods Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RecipesApp;
+			productName = RecipesApp;
+			productReference = 1F7201C3275BB41A002B0B91 /* RecipesApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		1F7201D8275BB41B002B0B91 /* RecipesAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1F7201F0275BB41B002B0B91 /* Build configuration list for PBXNativeTarget "RecipesAppTests" */;
+			buildPhases = (
+				60E3574C479E2FE01A339EFA /* [CP] Check Pods Manifest.lock */,
+				1F7201D5275BB41B002B0B91 /* Sources */,
+				1F7201D6275BB41B002B0B91 /* Frameworks */,
+				1F7201D7275BB41B002B0B91 /* Resources */,
+				D7CE94963B6B37BDA66536F3 /* [CP] Embed Pods Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1F7201DB275BB41B002B0B91 /* PBXTargetDependency */,
+			);
+			name = RecipesAppTests;
+			productName = RecipesAppTests;
+			productReference = 1F7201D9275BB41B002B0B91 /* RecipesAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		1F7201E3275BB41B002B0B91 /* RecipesAppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1F7201F3275BB41B002B0B91 /* Build configuration list for PBXNativeTarget "RecipesAppUITests" */;
+			buildPhases = (
+				CBC2576A3E8347D0026D6384 /* [CP] Check Pods Manifest.lock */,
+				1F7201E0275BB41B002B0B91 /* Sources */,
+				1F7201E1275BB41B002B0B91 /* Frameworks */,
+				1F7201E2275BB41B002B0B91 /* Resources */,
+				2D5DEA2FBCF05F7ADBD1EF39 /* [CP] Embed Pods Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1F7201E6275BB41B002B0B91 /* PBXTargetDependency */,
+			);
+			name = RecipesAppUITests;
+			productName = RecipesAppUITests;
+			productReference = 1F7201E4275BB41B002B0B91 /* RecipesAppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1F7201BB275BB41A002B0B91 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1240;
+				LastUpgradeCheck = 1240;
+				TargetAttributes = {
+					1F7201C2275BB41A002B0B91 = {
+						CreatedOnToolsVersion = 12.4;
+					};
+					1F7201D8275BB41B002B0B91 = {
+						CreatedOnToolsVersion = 12.4;
+						TestTargetID = 1F7201C2275BB41A002B0B91;
+					};
+					1F7201E3275BB41B002B0B91 = {
+						CreatedOnToolsVersion = 12.4;
+						TestTargetID = 1F7201C2275BB41A002B0B91;
+					};
+				};
+			};
+			buildConfigurationList = 1F7201BE275BB41A002B0B91 /* Build configuration list for PBXProject "RecipesApp" */;
+			compatibilityVersion = "Xcode 9.3";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 1F7201BA275BB41A002B0B91;
+			productRefGroup = 1F7201C4275BB41A002B0B91 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1F7201C2275BB41A002B0B91 /* RecipesApp */,
+				1F7201D8275BB41B002B0B91 /* RecipesAppTests */,
+				1F7201E3275BB41B002B0B91 /* RecipesAppUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1F7201C1275BB41A002B0B91 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1F7201D3275BB41B002B0B91 /* LaunchScreen.storyboard in Resources */,
+				1F7201D0275BB41B002B0B91 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1F7201D7275BB41B002B0B91 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1F7201E2275BB41B002B0B91 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		1E4B32BBB90A986A91EE79F9 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-RecipesApp-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		2D5DEA2FBCF05F7ADBD1EF39 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-RecipesApp-RecipesAppUITests/Pods-RecipesApp-RecipesAppUITests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-RecipesApp-RecipesAppUITests/Pods-RecipesApp-RecipesAppUITests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-RecipesApp-RecipesAppUITests/Pods-RecipesApp-RecipesAppUITests-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		60E3574C479E2FE01A339EFA /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-RecipesAppTests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		CBC2576A3E8347D0026D6384 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-RecipesApp-RecipesAppUITests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		D7CE94963B6B37BDA66536F3 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-RecipesAppTests/Pods-RecipesAppTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-RecipesAppTests/Pods-RecipesAppTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-RecipesAppTests/Pods-RecipesAppTests-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		E56D6E90ED854F7FC7387C14 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-RecipesApp/Pods-RecipesApp-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-RecipesApp/Pods-RecipesApp-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-RecipesApp/Pods-RecipesApp-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1F7201BF275BB41A002B0B91 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1F720247275BC906002B0B91 /* AlamofireAdaptor.swift in Sources */,
+				1F720237275BC730002B0B91 /* UICollectionView.swift in Sources */,
+				1F720232275BC723002B0B91 /* UIImageView.swift in Sources */,
+				1F720259275BC931002B0B91 /* CoreNetwork.swift in Sources */,
+				1F7201CB275BB41A002B0B91 /* ViewController.swift in Sources */,
+				1F720254275BC922002B0B91 /* NetworkInterface.swift in Sources */,
+				1F7201C7275BB41A002B0B91 /* AppDelegate.swift in Sources */,
+				1F72024F275BC913002B0B91 /* HostService.swift in Sources */,
+				1F720227275BC70E002B0B91 /* UITableView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1F7201D5275BB41B002B0B91 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1F7201DE275BB41B002B0B91 /* RecipesAppTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1F7201E0275BB41B002B0B91 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1F7201E9275BB41B002B0B91 /* RecipesAppUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1F7201DB275BB41B002B0B91 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1F7201C2275BB41A002B0B91 /* RecipesApp */;
+			targetProxy = 1F7201DA275BB41B002B0B91 /* PBXContainerItemProxy */;
+		};
+		1F7201E6275BB41B002B0B91 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1F7201C2275BB41A002B0B91 /* RecipesApp */;
+			targetProxy = 1F7201E5275BB41B002B0B91 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		1F7201D1275BB41B002B0B91 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				1F7201D2275BB41B002B0B91 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		1F7201EB275BB41B002B0B91 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		1F7201EC275BB41B002B0B91 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		1F7201EE275BB41B002B0B91 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C185946ECCB03D093B61B3D0 /* Pods-RecipesApp.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = Z3H42K3KQD;
+				INFOPLIST_FILE = "$(SRCROOT)/RecipesApp/Resources/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = M.RecipesApp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		1F7201EF275BB41B002B0B91 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2672AABB4D3B89D96494F199 /* Pods-RecipesApp.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = Z3H42K3KQD;
+				INFOPLIST_FILE = "$(SRCROOT)/RecipesApp/Resources/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = M.RecipesApp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		1F7201F1275BB41B002B0B91 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = ED5DA3CDFFBE24431D882420 /* Pods-RecipesAppTests.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = Z3H42K3KQD;
+				INFOPLIST_FILE = RecipesAppTests/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = M.RecipesAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RecipesApp.app/RecipesApp";
+			};
+			name = Debug;
+		};
+		1F7201F2275BB41B002B0B91 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2BFDCAB962F84ACC9A0A37DA /* Pods-RecipesAppTests.release.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = Z3H42K3KQD;
+				INFOPLIST_FILE = RecipesAppTests/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = M.RecipesAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RecipesApp.app/RecipesApp";
+			};
+			name = Release;
+		};
+		1F7201F4275BB41B002B0B91 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C4B44367621D651DE658F1B2 /* Pods-RecipesApp-RecipesAppUITests.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = Z3H42K3KQD;
+				INFOPLIST_FILE = RecipesAppUITests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = M.RecipesAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RecipesApp;
+			};
+			name = Debug;
+		};
+		1F7201F5275BB41B002B0B91 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = EDAA2FF8BB2BA07E43FA2B30 /* Pods-RecipesApp-RecipesAppUITests.release.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = Z3H42K3KQD;
+				INFOPLIST_FILE = RecipesAppUITests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = M.RecipesAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RecipesApp;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1F7201BE275BB41A002B0B91 /* Build configuration list for PBXProject "RecipesApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1F7201EB275BB41B002B0B91 /* Debug */,
+				1F7201EC275BB41B002B0B91 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1F7201ED275BB41B002B0B91 /* Build configuration list for PBXNativeTarget "RecipesApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1F7201EE275BB41B002B0B91 /* Debug */,
+				1F7201EF275BB41B002B0B91 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1F7201F0275BB41B002B0B91 /* Build configuration list for PBXNativeTarget "RecipesAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1F7201F1275BB41B002B0B91 /* Debug */,
+				1F7201F2275BB41B002B0B91 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1F7201F3275BB41B002B0B91 /* Build configuration list for PBXNativeTarget "RecipesAppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1F7201F4275BB41B002B0B91 /* Debug */,
+				1F7201F5275BB41B002B0B91 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1F7201BB275BB41A002B0B91 /* Project object */;
+}
