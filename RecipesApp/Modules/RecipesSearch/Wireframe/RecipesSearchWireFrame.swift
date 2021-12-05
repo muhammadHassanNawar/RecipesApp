@@ -15,5 +15,6 @@ protocol SearchWireFrameProtocol {
 class SearchWireFrame: SearchWireFrameProtocol {
     var parentNavigationController: UINavigationController?
     func showRecipeDetails(recipe: Recipe) {
+        RecipeDetailsWireFrame().showRecipeDetailsScreen(in: parentNavigationController, recipe: recipe)
     }
 }
