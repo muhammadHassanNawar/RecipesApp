@@ -9,6 +9,7 @@ import UIKit
 import SDWebImage
 
 protocol RecipeDetailsView: AnyObject {
+    func showRecipeDetails(_ recipe: Recipe)
 }
 
 class RecipeDetailsViewController: UIViewController {
@@ -23,24 +24,32 @@ class RecipeDetailsViewController: UIViewController {
         super.viewDidLoad()
         self.title = "Recipe Details"
         addShareButtonInNavigationBar()
+        presenter?.viewDidLoad()
     }
     
-    func addShareButtonInNavigationBar() {
+    private func addShareButtonInNavigationBar() {
         let doneButton = UIBarButtonItem(image: #imageLiteral(resourceName: "share"),
                                          style: UIBarButtonItem.Style.plain,
                                          target: self, action: #selector(self.clickOnShareRecipe(sender:)))
         self.navigationItem.rightBarButtonItem = doneButton
-        
     }
     
     @objc func clickOnShareRecipe(sender: UIBarButtonItem) {
-        print("share")
+        presenter?.didClickOnShareRecipe()
     }
     
     @IBAction func recipeWebsite(_ sender: Any) {
+        presenter?.didClickOnRecipeWebsite()
     }
 }
 
 // MARK: - View Protocol
 extension RecipeDetailsViewController: RecipeDetailsView {
+    func showRecipeDetails(_ recipe: Recipe) {
+        self.recipeTitleLabel.text = recipe.label
+        self.recipeIngredientsLabel.text = recipe.ingredientLines.joined(separator: "\n\n")
+        guard let url = URL(string: recipe.image) else { return }
+        recipeImageView.sd_imageIndicator = SDWebImageActivityIndicator.gray
+        recipeImageView.sd_setImage(with: url)
+    }
 }

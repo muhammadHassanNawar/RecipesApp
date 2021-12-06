@@ -8,6 +8,9 @@
 import Foundation
 
 protocol RecipeDetailsPresenterProtocol: AnyObject {
+    func viewDidLoad()
+    func didClickOnRecipeWebsite()
+    func didClickOnShareRecipe()
 }
 
 class RecipeDetailsPresenter {
@@ -25,4 +28,16 @@ class RecipeDetailsPresenter {
 
 // MARK: - Presenter Protocol methods
 extension RecipeDetailsPresenter: RecipeDetailsPresenterProtocol {
+    func didClickOnRecipeWebsite() {
+        wireFrame.showRecipeWebsite(url: recipe.url)
+    }
+    
+    func didClickOnShareRecipe() {
+        wireFrame.showShareRecipe(url: recipe.shareAs)
+    }
+    
+    func viewDidLoad() {
+        self.view.showRecipeDetails(recipe)
+    }
 }
+
