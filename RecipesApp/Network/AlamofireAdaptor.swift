@@ -12,9 +12,6 @@ class AlamofireAdaptor: NetworkingInterface {
     let requestBaseURL: String
     let requestHeaders: [String: String]?
     let extraParameters: [String: AnyObject]?
-    let minValidStatusCode = 200
-    let maxValidStatusCode = 403
-    let AlamofireBugErrorCode = 3840
     let validContentTypes = ["application/json",
                              "Accept", "application/hal+json", "text/html"]
     init(baseURL: String, headers: [String: String]? = nil, extraParameters: [String: AnyObject]?) {
@@ -22,6 +19,7 @@ class AlamofireAdaptor: NetworkingInterface {
         self.requestHeaders = headers
         self.extraParameters = extraParameters
     }
+    
     func request<T: Decodable>(_ specs: RequestSpecs<T>,
                                completionBlock: @escaping (T?, Error?) -> Void) {
         let url = requestBaseURL + specs.urlString
@@ -43,6 +41,7 @@ class AlamofireAdaptor: NetworkingInterface {
         }
         
     }
+    
     func convertRequestEnconding(_ enconding: Encoding) -> ParameterEncoding {
         switch enconding {
         case .json:
@@ -51,6 +50,7 @@ class AlamofireAdaptor: NetworkingInterface {
             return URLEncoding.default
         }
     }
+    
     func convertRequestMethodToAlamofireMethod(_ method: RequestMethod) -> Alamofire.HTTPMethod {
         switch method {
         case .DELETE:

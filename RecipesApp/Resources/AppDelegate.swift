@@ -13,13 +13,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions
                         launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        
-       let window = UIWindow(frame: UIScreen.main.bounds)
-        let wireFrame = SearchWireFrame()
-        guard let MainViewController = SearchModule().configure(wireFrame: wireFrame) else { return false }
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        let wireframe = Searchwireframe()
+        guard let MainViewController = SearchModule().configure(wireframe: wireframe) else { return false }
         
         let navigationController = UINavigationController(rootViewController: MainViewController)
-        wireFrame.parentNavigationController = navigationController
+        wireframe.parentNavigationController = navigationController
         window.rootViewController = navigationController
         self.window = window
         window.makeKeyAndVisible()
@@ -27,4 +26,3 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return true
     }
 }
-

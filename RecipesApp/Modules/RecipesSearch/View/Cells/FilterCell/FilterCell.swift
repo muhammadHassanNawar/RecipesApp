@@ -10,12 +10,14 @@ import UIKit
 protocol FilterCellView {
     func configure(_ title: String,_ selected: Bool)
 }
+
 class FilterCell: UICollectionViewCell {
+    // MARK: - Outlets
     @IBOutlet weak var filterTitleView: UIView!
     @IBOutlet weak var filterTitleLabel: UILabel!
-
 }
 
+// MARK: - View Protocol
 extension FilterCell: FilterCellView {
     func configure(_ title: String,_ selected: Bool) {
         filterTitleLabel.text = title

@@ -26,7 +26,7 @@ class RecipesSearchPresenter {
     // MARK: - Private Properties
     private let view: SearchView
     private let interactor: RecipesSearchInteractor?
-    private let wireFrame: SearchWireFrame
+    private let wireframe: Searchwireframe
     private var isLoading = false
     private var areThereMoreRecipes = true
     private var startFrom = 0
@@ -37,20 +37,18 @@ class RecipesSearchPresenter {
                                          SearchType.keto, SearchType.vegan]
     private var selectedFilterType: SearchType
     
-    init(view: SearchView, interactor: RecipesSearchInteractor?, searchType: SearchType, wireFrame: SearchWireFrame) {
+    init(view: SearchView, interactor: RecipesSearchInteractor?, searchType: SearchType, wireframe: Searchwireframe) {
         self.view = view
         self.interactor = interactor
         self.selectedFilterType = searchType
-        self.wireFrame = wireFrame
+        self.wireframe = wireframe
     }
     
     // MARK: - Private methods
     private func LoadRecipes(searchType: SearchType, searchText: String, startFrom: Int, completion: (()->Void)? = nil) {
         guard !searchText.isEmpty else {
-            self.recipesModels = []
-            self.view.showSearchResults(with: recipesModels)
             self.view.hideLoadingView()
-            self.view.showMessage(text: "There is no keyword to search for")
+            setEmptyMessage("There is no keyword to search for")
             return
         }
         isLoading = true
@@ -59,7 +57,7 @@ class RecipesSearchPresenter {
             self?.isLoading = false
             if let error = error {
                 DispatchQueue.main.async {
-                    self?.view.showMessage(text: error)
+                    self?.view.showMessage(error)
                 }
             } else if let result = result {
                 self?.areThereMoreRecipes = result.more
@@ -77,18 +75,18 @@ class RecipesSearchPresenter {
     private func validateSearchText(_ searchText: String) {
         if searchText == " " {
             self.view.updateSearchBarText(text: "")
-            self.view.showMessage(text: "empty spaces are not allowed")
+            self.view.showMessage("empty spaces are not allowed")
         }
         let regex = try! NSRegularExpression(pattern: "[a-zA-Z\\s]+", options: [])
         let range = regex.rangeOfFirstMatch(in: searchText, options: [], range: NSRange(location: 0, length: searchText.count))
         if range.length != searchText.count {
-            self.view.showMessage(text: "only english letters & spaces are allowed to be inserted in the search")
+            self.view.showMessage("only english letters & spaces are allowed to be inserted in the search")
         }
     }
     
     private func showRecipeDetails(index: Int) {
         let recipe = recipesModels[index].recipe
-        wireFrame.showRecipeDetails(recipe: recipe)
+        wireframe.showRecipeDetails(recipe: recipe)
     }
     
     private func loadSortedSuggestions() {
@@ -99,33 +97,34 @@ class RecipesSearchPresenter {
         }
     }
     
-    /// Take array of recipes to organize recipes and check if there is no more
-    ///  recipes to stop loading more and update view with results
-    /// - Parameters:
-    ///   - models: List of recipes
-    ///   - startFrom: startFrom number
     private func didLoadRecipes(models: [RecipeData], startFrom: Int) {
         if startFrom == 0 {
-            guard !models.isEmpty else {
-                self.recipesModels = []
-                self.view.showSearchResults(with: recipesModels)
-                self.view.showMessage(text: "No search results for \(searchText) in \(selectedFilterType.identifier) categories")
-                return
-            }
-            addSuggestionToSortedSuggestions(name: searchText)
-            loadSortedSuggestions()
-            self.recipesModels = models
+            didFirstTimeLoadRecipes(models: models)
         } else {
             if models.isEmpty && areThereMoreRecipes == false {
-                
                 areThereMoreRecipes = false
             }else{
                 self.recipesModels.append(contentsOf: models)
                 areThereMoreRecipes = true
             }
         }
-        self.startFrom = max(startFrom, startFrom)
         view.showSearchResults(with: recipesModels)
+    }
+    
+    private func didFirstTimeLoadRecipes(models: [RecipeData]) {
+        guard !models.isEmpty else {
+            setEmptyMessage("No search results for \(searchText) in \(selectedFilterType.identifier) categories")
+            return
+        }
+        addSuggestionToSortedSuggestions(name: searchText)
+        loadSortedSuggestions()
+        self.recipesModels = models
+    }
+    
+    private func setEmptyMessage(_ message: String) {
+        self.recipesModels = []
+        self.view.showSearchResults(with: recipesModels)
+        self.view.showMessage(message)
     }
 }
 

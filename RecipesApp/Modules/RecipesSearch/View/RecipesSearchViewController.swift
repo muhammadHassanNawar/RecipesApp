@@ -8,7 +8,7 @@
 import UIKit
 
 protocol SearchView: AnyObject {
-    func showMessage(text: String)
+    func showMessage(_ message: String)
     func showSearchResults(with results: [RecipeData])
     func hideLoadingView()
     func showLoadingView()
@@ -172,8 +172,8 @@ extension RecipesSearchViewController: SearchView {
         self.searchTermsField.text = ""
     }
     
-    func showMessage(text: String) {
-        self.showMessageAlert(text)
+    func showMessage(_ message: String) {
+        self.showMessageAlert(message)
     }
     
     func hideLoadingView() {

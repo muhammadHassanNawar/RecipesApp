@@ -16,24 +16,24 @@ protocol RecipeDetailsPresenterProtocol: AnyObject {
 class RecipeDetailsPresenter {
     // MARK: - Private Properties
     private let view: RecipeDetailsView
-    private let wireFrame: RecipeDetailsWireFrame
+    private let wireframe: RecipeDetailswireframe
     private var recipe: Recipe
     private let isbnLimit = 5
-    init(view: RecipeDetailsView, recipe: Recipe, wireFrame: RecipeDetailsWireFrame) {
+    init(view: RecipeDetailsView, recipe: Recipe, wireframe: RecipeDetailswireframe) {
         self.view = view
         self.recipe = recipe
-        self.wireFrame = wireFrame
+        self.wireframe = wireframe
     }
 }
 
 // MARK: - Presenter Protocol methods
 extension RecipeDetailsPresenter: RecipeDetailsPresenterProtocol {
     func didClickOnRecipeWebsite() {
-        wireFrame.showRecipeWebsite(url: recipe.url)
+        wireframe.showRecipeWebsite(url: recipe.url)
     }
     
     func didClickOnShareRecipe() {
-        wireFrame.showShareRecipe(url: recipe.shareAs)
+        wireframe.showShareRecipe(url: recipe.shareAs)
     }
     
     func viewDidLoad() {

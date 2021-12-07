@@ -1,5 +1,5 @@
 //
-//  RecipeDetailsWireFrame.swift
+//  RecipeDetailswireframe.swift
 //  RecipesApp
 //
 //  Created by Muhammad Hassan Nawar on 12/6/21.
@@ -8,13 +8,13 @@
 import SafariServices
 import UIKit
 
-protocol RecipeDetailsWireFrameProtocol {
+protocol RecipeDetailswireframeProtocol {
     func showRecipeWebsite(url: String)
     func showShareRecipe(url: String)
     func showRecipeDetailsScreen(in parentNavigationController: UINavigationController?, recipe: Recipe)
 }
 
-class RecipeDetailsWireFrame: RecipeDetailsWireFrameProtocol {
+class RecipeDetailswireframe: RecipeDetailswireframeProtocol {
     var parentNavigationController: UINavigationController?
     func showRecipeDetailsScreen(in parentNavigationController: UINavigationController? = nil, recipe: Recipe) {
         guard let parentNavigationController = parentNavigationController ?? self.parentNavigationController,

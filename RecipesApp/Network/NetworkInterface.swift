@@ -31,6 +31,7 @@ struct RequestSpecs<ResponseType: Decodable> {
         self.encoding = encoding
     }
 }
+
 protocol NetworkingInterface {
     func request<T: Decodable>(_ specs: RequestSpecs<T>,
                                completionBlock: @escaping (T?, Error?) -> Void)

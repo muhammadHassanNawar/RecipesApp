@@ -9,10 +9,10 @@ import Foundation
 
 class SortedSuggestions {
     // MARK: - Properties and methods to store, remove, update and check exist of Sorted Suggestions
-    private static let SuggestionsKey = "Suggestions"
+    private static let suggestionsKey = "Suggestions"
     public static var shared = SortedSuggestions()
     private var storedSuggestions: [String]? {
-        if let json = UserDefaults.standard.object(forKey: SortedSuggestions.SuggestionsKey) as? Data {
+        if let json = UserDefaults.standard.object(forKey: SortedSuggestions.suggestionsKey) as? Data {
             let decoder = JSONDecoder()
             if let loadedData = try? decoder.decode([String].self, from: json) {
                 return loadedData
@@ -27,7 +27,7 @@ class SortedSuggestions {
         let encoder = JSONEncoder()
         if let encoded = try? encoder.encode(suggestions) {
             let defaults = UserDefaults.standard
-            defaults.set(encoded, forKey: SortedSuggestions.SuggestionsKey)
+            defaults.set(encoded, forKey: SortedSuggestions.suggestionsKey)
         }
     }
     

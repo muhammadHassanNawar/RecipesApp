@@ -1,5 +1,5 @@
 //
-//  RecipesSearchWireFrame.swift
+//  RecipesSearchwireframe.swift
 //  RecipesApp
 //
 //  Created by Muhammad Hassan Nawar on 12/4/21.
@@ -7,14 +7,14 @@
 
 import UIKit
 
-protocol SearchWireFrameProtocol {
+protocol SearchwireframeProtocol {
     func showRecipeDetails(recipe: Recipe)
 }
 
-// MARK: - Search wireFrame Protocol method to navigate to recipe details
-class SearchWireFrame: SearchWireFrameProtocol {
+// MARK: - Search wireframe Protocol method to navigate to recipe details
+class Searchwireframe: SearchwireframeProtocol {
     var parentNavigationController: UINavigationController?
     func showRecipeDetails(recipe: Recipe) {
-        RecipeDetailsWireFrame().showRecipeDetailsScreen(in: parentNavigationController, recipe: recipe)
+        RecipeDetailswireframe().showRecipeDetailsScreen(in: parentNavigationController, recipe: recipe)
     }
 }

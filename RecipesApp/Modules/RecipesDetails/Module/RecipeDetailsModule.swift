@@ -12,9 +12,9 @@ class RecipeDetailsModule {
     /// - Parameter viewController: MainViewController
     func configure(parentNavigationController: UINavigationController? = nil, recipe: Recipe) -> RecipeDetailsViewController? {
         guard let viewController = RecipeDetailsViewController.loadFromNib() else { return nil }
-        let wireframe = RecipeDetailsWireFrame()
+        let wireframe = RecipeDetailswireframe()
         wireframe.parentNavigationController = parentNavigationController
-        let presenter = RecipeDetailsPresenter(view: viewController, recipe: recipe, wireFrame: wireframe)
+        let presenter = RecipeDetailsPresenter(view: viewController, recipe: recipe, wireframe: wireframe)
         viewController.presenter = presenter
         return viewController
     }
