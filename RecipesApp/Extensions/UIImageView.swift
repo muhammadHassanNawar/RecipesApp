@@ -39,7 +39,7 @@ extension UIImageView {
     }
     
     private func addIndicatorToTheCenter() -> UIActivityIndicatorView {
-        let activityIndicator = UIActivityIndicatorView(style: .gray)
+        let activityIndicator = UIActivityIndicatorView()
         self.addSubview(activityIndicator)
         activityIndicator.centerXAnchor.constraint(equalTo: self.centerXAnchor).isActive = true
         activityIndicator.centerYAnchor.constraint(equalTo: self.centerYAnchor).isActive = true
