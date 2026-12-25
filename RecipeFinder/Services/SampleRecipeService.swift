@@ -6,9 +6,15 @@ import Foundation
 final class SampleRecipeService: RecipeServiceProtocol {
     static let launchArgument = "-useSampleData"
 
+    /// Searching for this word shows how the app behaves without a connection.
+    private static let offlineSearch = "offline"
     private static let nextPage = URL(string: "https://example.com/page-2")
 
     func search(_ query: SearchQuery, filter: RecipeFilter, completion: @escaping Completion) -> Cancellable? {
+        guard query.text != Self.offlineSearch else {
+            completion(.failure(.offline))
+            return nil
+        }
         let matches = Self.recipes.filter { recipe in
             let matchesText = recipe.title.localizedCaseInsensitiveContains(query.text)
             let matchesFilter = filter == .all || recipe.healthLabels.contains(filter.title)

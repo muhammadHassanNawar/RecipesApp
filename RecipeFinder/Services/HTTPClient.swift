@@ -1,7 +1,4 @@
 import Foundation
-#if canImport(FoundationNetworking)
-import FoundationNetworking
-#endif
 
 enum NetworkError: Error, Equatable {
     case missingCredentials
@@ -23,8 +20,15 @@ protocol HTTPClientProtocol {
 final class HTTPClient: HTTPClientProtocol {
     private let session: URLSession
 
-    init(session: URLSession = .shared) {
+    init(session: URLSession = HTTPClient.makeSession()) {
         self.session = session
+    }
+
+    /// Keeps nothing on disk: request addresses contain the API key, and Edamam limits what may be stored.
+    static func makeSession() -> URLSession {
+        let configuration = URLSessionConfiguration.default
+        configuration.urlCache = nil
+        return URLSession(configuration: configuration)
     }
 
     func send<Response: Decodable>(_ request: URLRequest,

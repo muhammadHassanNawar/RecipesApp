@@ -232,8 +232,8 @@ private extension ScreenMessage {
             return ScreenMessage(symbolName: "key", title: "API keys are missing",
                                  detail: "Add your Edamam keys to Config/Secrets.xcconfig and build again.")
         case .unauthorized:
-            return ScreenMessage(symbolName: "key", title: "The API keys were refused",
-                                 detail: "Check your Edamam keys in Config/Secrets.xcconfig.", canRetry: true)
+            return ScreenMessage(symbolName: "key", title: "Edamam refused the request",
+                                 detail: "Check the API keys, or whether your Edamam plan’s limit is used up.", canRetry: true)
         case .tooManyRequests:
             return ScreenMessage(symbolName: "hourglass", title: "Too many searches",
                                  detail: "Wait a minute and try again.", canRetry: true)

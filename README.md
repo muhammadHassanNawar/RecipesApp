@@ -16,6 +16,12 @@
   <img src="https://img.shields.io/badge/dependencies-none-2EA44F" alt="No dependencies">
 </p>
 
+## Screenshots
+
+| Start | Results | Dark Mode, Vegan filter | Details |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/start.png" width="200" alt="Start screen with an empty search field and four filters"> | <img src="docs/images/results.png" width="200" alt="Pasta recipes with pictures, sources and health labels"> | <img src="docs/images/results-dark.png" width="200" alt="Vegan pasta recipes in Dark Mode"> | <img src="docs/images/details.png" width="200" alt="A recipe with its picture, health labels and ingredients"> |
+
 ## Features
 
 - **Search** by ingredient or dish, in English letters. Other input is explained instead of being sent.
@@ -28,7 +34,7 @@
 
 ## Getting started
 
-You need Xcode 14 or later. There are no packages or pods to install.
+You need Xcode 15 or later. There are no packages or pods to install.
 
 1. Clone the repository.
 2. Create a free *Recipe Search API* application at [developer.edamam.com](https://developer.edamam.com).
@@ -37,6 +43,8 @@ You need Xcode 14 or later. There are no packages or pods to install.
    ```sh
    cp Config/Secrets.example.xcconfig Config/Secrets.xcconfig
    ```
+
+   If *Active User Tracking* is on for your application, also fill in `EDAMAM_USER_ID` with any short name.
 
 4. Open `RecipeFinder.xcodeproj`, choose an iPhone simulator and press **⌘R**.
 
@@ -99,16 +107,18 @@ RecipeFinder
 ├── Common           Small shared helpers
 └── Resources        Icon, colours, Info.plist
 RecipeFinderTests    Unit tests
-RecipeFinderUITests  The main journey, with sample recipes
+RecipeFinderUITests  The main journeys, with sample or real recipes
 Config               Build settings and API keys
 ```
 
 ## Tests
 
-Press **⌘U**. The tests need neither a connection nor API keys.
+Press **⌘U**. These tests need no API keys:
 
-- **Unit tests** cover searching, filters, paging, cancelling, errors, recent searches, links, requests and decoding.
-- **UI tests** search, filter, open a recipe, reuse a recent search and enter invalid text.
+- **Unit tests** cover searching, filters, paging, cancelling, errors, threading, recent searches, links, requests and decoding. They also check that closed screens are freed from memory.
+- **UI tests** search, filter, open a recipe, share it, open its website, reuse a recent search, and check the messages for invalid text, no results and no connection. Opening the website needs a connection.
+
+The **live tests** use the real Edamam API with your keys. They are skipped by default, because they use up your plan's limit. To run them, tick `RUN_LIVE_API_TESTS` in *Product › Scheme › Edit Scheme › Test › Arguments*. They check complete recipes, the second page, every filter, no results and refused keys, and then use the app itself with real recipes. Tick `SCREENSHOT_DIR` as well to renew the screenshots above.
 
 ## API
 
@@ -121,6 +131,16 @@ Press **⌘U**. The tests need neither a connection nor API keys.
 | `health` | `low-sugar`, `keto-friendly` or `vegan`, left out for *All* |
 | `app_id`, `app_key` | Your keys |
 | `field` | Repeated once for each recipe field the app uses, to keep answers small |
+
+The user name from `EDAMAM_USER_ID`, when there is one, is sent in the `Edamam-Account-User` header. Answers are never stored on disk.
+
+| Answer | What the app does |
+| --- | --- |
+| Recipes | Shows them. A malformed recipe is skipped, and the rest still appear. |
+| No recipes | Suggests another word, or removing the filter |
+| `401`, `403` | Says that Edamam refused the request |
+| `429` | Asks the user to wait a minute |
+| Anything else, or no connection | Explains the problem and offers to try again |
 
 Before publishing the app:
 

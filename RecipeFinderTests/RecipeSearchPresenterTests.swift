@@ -224,9 +224,9 @@ final class RecipeSearchPresenterTests: XCTestCase {
 
     func testPresenterIsFreedAndCancelsItsRequest() {
         presenter.didTapSearch("fish")
-        weak var weakPresenter = presenter
+        let isFreed = { [weak presenter = self.presenter] in presenter == nil }
         presenter = nil
-        XCTAssertNil(weakPresenter)
+        XCTAssertTrue(isFreed())
         XCTAssertTrue(interactor.requests[0].isCancelled)
     }
 }

@@ -14,7 +14,11 @@
 		44AA5BA26B71696E79C65743 /* EdamamCredentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B45F656FD7AED9935133943 /* EdamamCredentials.swift */; };
 		0C8D92E3703BB254E1D9C600 /* EdamamSearchResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = A05F0CC8827BA72D532675EE /* EdamamSearchResponse.swift */; };
 		1A60FE54CFD09A9ACD06E297 /* HTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CEBED08F436993DEBE6A81 /* HTTPClient.swift */; };
+		06651333A75AB11D20E829D8 /* HTTPClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36BB511FBDB88CF4928AA2C3 /* HTTPClientTests.swift */; };
 		167F7EB88C03B12D965608F0 /* ImageLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22B2A06FF0AC8295D5632ABC /* ImageLoader.swift */; };
+		2E5EEE7356D44E2F79E4F400 /* LiveAPITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0EA271235BFD7AF84C68178 /* LiveAPITests.swift */; };
+		F9F24FA597DFD67E08F1DC48 /* LiveJourneyUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFEA6028889B3CEDD81C447B /* LiveJourneyUITests.swift */; };
+		61B63EBB07173F13FBE675D5 /* ModuleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF173140143F9F42B0072653 /* ModuleTests.swift */; };
 		AF87DD6AABC710FC78CA4062 /* PagingFooterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 255CD7AE0A7AEDD5E0DD27E3 /* PagingFooterView.swift */; };
 		EB70BE54A55AB95DA72B86BE /* Recipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12CBA6EAAA36CF5FD1588602 /* Recipe.swift */; };
 		CBBCEA6F579E29103CF78630 /* RecipeCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E29234B5146F84AE12AEDA2B /* RecipeCell.swift */; };
@@ -72,8 +76,12 @@
 		1B45F656FD7AED9935133943 /* EdamamCredentials.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EdamamCredentials.swift; sourceTree = "<group>"; };
 		A05F0CC8827BA72D532675EE /* EdamamSearchResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EdamamSearchResponse.swift; sourceTree = "<group>"; };
 		75CEBED08F436993DEBE6A81 /* HTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClient.swift; sourceTree = "<group>"; };
+		36BB511FBDB88CF4928AA2C3 /* HTTPClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClientTests.swift; sourceTree = "<group>"; };
 		22B2A06FF0AC8295D5632ABC /* ImageLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageLoader.swift; sourceTree = "<group>"; };
 		F771C6FADC9D9291B35ADB8B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D0EA271235BFD7AF84C68178 /* LiveAPITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveAPITests.swift; sourceTree = "<group>"; };
+		DFEA6028889B3CEDD81C447B /* LiveJourneyUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveJourneyUITests.swift; sourceTree = "<group>"; };
+		FF173140143F9F42B0072653 /* ModuleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModuleTests.swift; sourceTree = "<group>"; };
 		255CD7AE0A7AEDD5E0DD27E3 /* PagingFooterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PagingFooterView.swift; sourceTree = "<group>"; };
 		12CBA6EAAA36CF5FD1588602 /* Recipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recipe.swift; sourceTree = "<group>"; };
 		E29234B5146F84AE12AEDA2B /* RecipeCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeCell.swift; sourceTree = "<group>"; };
@@ -313,6 +321,9 @@
 		0BA2DAD00D80705F456DBB88 /* RecipeFinderTests */ = {
 			isa = PBXGroup;
 			children = (
+				36BB511FBDB88CF4928AA2C3 /* HTTPClientTests.swift */,
+				D0EA271235BFD7AF84C68178 /* LiveAPITests.swift */,
+				FF173140143F9F42B0072653 /* ModuleTests.swift */,
 				6E1A28A7DF2465639BFAC180 /* RecipeDetailsPresenterTests.swift */,
 				60EC22EDAC3E06E5DD9E5622 /* RecipeSearchPresenterTests.swift */,
 				EA719E4C265A793B9362495D /* ServicesTests.swift */,
@@ -324,6 +335,7 @@
 		A4939CF40FB9DF618CE7C598 /* RecipeFinderUITests */ = {
 			isa = PBXGroup;
 			children = (
+				DFEA6028889B3CEDD81C447B /* LiveJourneyUITests.swift */,
 				8A0A51FDAD96676C308E378B /* RecipeFinderUITests.swift */,
 			);
 			path = RecipeFinderUITests;
@@ -422,8 +434,8 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1400;
-				LastUpgradeCheck = 1400;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					974D3661250459994E854D90 = {
 						CreatedOnToolsVersion = 14.0;
@@ -526,6 +538,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				06651333A75AB11D20E829D8 /* HTTPClientTests.swift in Sources */,
+				2E5EEE7356D44E2F79E4F400 /* LiveAPITests.swift in Sources */,
+				61B63EBB07173F13FBE675D5 /* ModuleTests.swift in Sources */,
 				A6A420A013954E68A5387C32 /* RecipeDetailsPresenterTests.swift in Sources */,
 				D6F403A12A567EFBAF25049E /* RecipeSearchPresenterTests.swift in Sources */,
 				B052CD1AB58DC5C43CC90B8A /* ServicesTests.swift in Sources */,
@@ -537,6 +552,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F9F24FA597DFD67E08F1DC48 /* LiveJourneyUITests.swift in Sources */,
 				2D1FAF678529920D94EA59B5 /* RecipeFinderUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -564,7 +580,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
@@ -595,7 +611,7 @@
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
@@ -616,6 +632,9 @@
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				SWIFT_VERSION = 5.0;
 			};
@@ -628,7 +647,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
@@ -659,7 +678,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
@@ -674,6 +693,9 @@
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				VALIDATE_PRODUCT = YES;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				SWIFT_VERSION = 5.0;
 			};
@@ -720,6 +742,7 @@
 		F9DD62C364FFC6B1999082F0 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -738,6 +761,7 @@
 		B9B2A77708C55D636BD167C9 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -756,6 +780,7 @@
 		710559A5025276091C8B9512 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -773,6 +798,7 @@
 		4C7719E742608829547C51FF /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (

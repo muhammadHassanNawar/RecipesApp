@@ -18,6 +18,7 @@ final class RecipeSearchViewController: UIViewController {
     private lazy var dataSource = DataSource(tableView: tableView) { [imageLoader] tableView, indexPath, row in
         let cell = tableView.dequeue(RecipeCell.self, for: indexPath)
         cell.configure(with: row, imageLoader: imageLoader)
+        cell.accessibilityIdentifier = "recipe-\(indexPath.row)"
         return cell
     }
 
