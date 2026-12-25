@@ -1,0 +1,9 @@
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+.build/
+
+# API keys: copy Config/Secrets.example.xcconfig and fill it in
+Config/Secrets.xcconfig

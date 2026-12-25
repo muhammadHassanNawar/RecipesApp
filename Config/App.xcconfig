@@ -1,0 +1,8 @@
+// Shared build settings. API keys come from Secrets.xcconfig, which is not committed.
+// Without that file the app still builds, and explains on screen that its keys are missing.
+
+EDAMAM_APP_ID =
+EDAMAM_APP_KEY =
+EDAMAM_USER_ID =
+
+#include? "Secrets.xcconfig"

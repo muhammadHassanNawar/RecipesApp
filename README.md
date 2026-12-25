@@ -1,23 +1,128 @@
-# RecipesApp
+<p align="center">
+  <img src="docs/images/icon.png" width="96" alt="App icon: a magnifying glass over a plate with a fork and knife">
+</p>
 
-### Overview
+<h1 align="center">Recipe Finder</h1>
 
-This repo includes a sample project that demonstrates the VIPER architecture patterns on iOS.
+<p align="center">
+  Search recipes from <a href="https://www.edamam.com">Edamam</a> on your iPhone.
+</p>
 
-* Xcode 12.5
-* Swift 5
+<p align="center">
+  <img src="https://img.shields.io/badge/iOS-15%2B-C9400B" alt="iOS 15 or later">
+  <img src="https://img.shields.io/badge/Swift-5-F05138" alt="Swift 5">
+  <img src="https://img.shields.io/badge/UI-UIKit-2396F3" alt="UIKit">
+  <img src="https://img.shields.io/badge/architecture-VIPER-555" alt="VIPER">
+  <img src="https://img.shields.io/badge/dependencies-none-2EA44F" alt="No dependencies">
+</p>
 
-in this project The main screen which contain a list of recipes, this list populated by typing search query and this search quary is stored as suggested quary in the future (suggest last ten queries) in case the query has result , when click in one of this recipes get recipe details which contain recipe ingredients and can share the recipe with others and can open the website of the recipe to see all details.
+## Features
 
-<img src="https://i.postimg.cc/HsmL1jxF/Simulator-Screen-Shot-i-Phone-12-Pro-Max-2021-12-08-at-02-03-16.png" width="250"> <img src="https://i.postimg.cc/sgNyx2jj/Simulator-Screen-Shot-i-Phone-12-Pro-Max-2021-12-08-at-02-03-26.png" width="250">
+- **Search** by ingredient or dish, in English letters. Other input is explained instead of being sent.
+- **Filters** for low sugar, keto and vegan recipes. Changing the filter repeats the search on screen.
+- **Recent searches.** The last ten that found something are offered while the search field is empty.
+- **Endless scrolling.** The next recipes load shortly before you reach the end of the list.
+- **Details** with the ingredients, a link to the full recipe, and sharing.
+- **Clear messages** when there are no results, no connection or an error, with a way to try again.
+- **Dark Mode and Dynamic Type.**
 
-# Pods
-In this project includes some of useful pods for iOS, such as:
-  * pod 'SDWebImage'
-  * pod 'Alamofire'
-  * pod 'Mockit'
+## Getting started
 
-# Included API
+You need Xcode 14 or later. There are no packages or pods to install.
 
-This project requires the following API:
-* Search for recipes by name (https://api.edamam.com/search?app_id=&app_key=&from=&health=&q=)
+1. Clone the repository.
+2. Create a free *Recipe Search API* application at [developer.edamam.com](https://developer.edamam.com).
+3. Copy the settings file, and put your application ID and key in the copy:
+
+   ```sh
+   cp Config/Secrets.example.xcconfig Config/Secrets.xcconfig
+   ```
+
+4. Open `RecipeFinder.xcodeproj`, choose an iPhone simulator and press **⌘R**.
+
+`Secrets.xcconfig` is ignored by git, so keys stay out of the repository.
+
+**No keys yet?** In *Product › Scheme › Edit Scheme › Run › Arguments*, tick `-useSampleData`. The app then uses a few built-in recipes. Try searching for "tomato".
+
+To run on a real iPhone, choose your own team under *Signing & Capabilities*.
+
+## Architecture
+
+The app uses **VIPER**. Each screen is a module whose parts have one job each:
+
+```mermaid
+flowchart LR
+    View -->|user actions| Presenter
+    Presenter -->|what to show| View
+    Presenter -->|asks for data| Interactor
+    Presenter -->|where to go| Wireframe
+    Interactor --> Service[RecipeService] --> API[(Edamam)]
+    Interactor --> History[SearchHistoryStore]
+```
+
+| Part | Its one job |
+| --- | --- |
+| **View** | Draws what it is given and reports taps. Makes no decisions. |
+| **Interactor** | Fetches recipes and remembers searches. |
+| **Presenter** | Makes the decisions and prepares text for display. Has no UIKit code, so it is easy to test. |
+| **Entity** | Plain values: `Recipe`, `RecipeFilter`, `SearchQuery`. |
+| **Wireframe** | Moves to other screens. |
+| **Module** | Creates the parts and connects them. |
+
+The details screen has no interactor, because its recipe arrives complete from the search.
+
+Practices followed throughout:
+
+- Parts talk to each other through protocols, and receive what they need when they are created.
+- A view owns its presenter. Presenters and wireframes point back weakly, so closed screens are freed from memory.
+- The search screen's state is a single value (`message`, `loading` or `results`), so states can't conflict.
+- A new search cancels the old one, and late answers are ignored.
+- Everything is as private as it can be, and classes are `final`.
+
+### How paging works
+
+- Edamam sends the address of the next page with each answer. The app stops when there is none.
+- That address contains the API keys, so it is only followed over https and to Edamam itself.
+- The next page is requested five rows before the end, and never twice at the same time.
+- A recipe that appears on two pages is shown once.
+- If a page fails, the results stay on screen with a button to try again.
+
+## Project structure
+
+```text
+RecipeFinder
+├── Application      App start, and the services shared by the modules
+├── Modules
+│   ├── RecipeSearch     Module, Entity, Interactor, Presenter, View, Wireframe
+│   └── RecipeDetails    Module, Presenter, View, Wireframe
+├── Services         Edamam API, network client, image loading, search history
+├── Common           Small shared helpers
+└── Resources        Icon, colours, Info.plist
+RecipeFinderTests    Unit tests
+RecipeFinderUITests  The main journey, with sample recipes
+Config               Build settings and API keys
+```
+
+## Tests
+
+Press **⌘U**. The tests need neither a connection nor API keys.
+
+- **Unit tests** cover searching, filters, paging, cancelling, errors, recent searches, links, requests and decoding.
+- **UI tests** search, filter, open a recipe, reuse a recent search and enter invalid text.
+
+## API
+
+`GET https://api.edamam.com/api/recipes/v2` ([documentation](https://developer.edamam.com/edamam-docs-recipe-api))
+
+| Parameter | Value |
+| --- | --- |
+| `type` | `public` |
+| `q` | Search text |
+| `health` | `low-sugar`, `keto-friendly` or `vegan`, left out for *All* |
+| `app_id`, `app_key` | Your keys |
+| `field` | Repeated once for each recipe field the app uses, to keep answers small |
+
+Before publishing the app:
+
+- Move the API keys to a server of your own. Keys inside an app can be extracted from it.
+- Add Edamam's official attribution badge, which their terms require. The app currently credits them in text.
