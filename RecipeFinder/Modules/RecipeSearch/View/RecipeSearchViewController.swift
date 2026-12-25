@@ -8,6 +8,7 @@ final class RecipeSearchViewController: UIViewController {
 
     private let searchBar = UISearchBar()
     private let filterControl = UISegmentedControl()
+    private let edamamBadge = EdamamBadgeView()
     private let tableView = UITableView(frame: .zero, style: .plain)
     private let pagingFooter = PagingFooterView()
     private let messageView = ScreenMessageView()
@@ -86,7 +87,7 @@ private extension RecipeSearchViewController {
     }
 
     func setUpLayout() {
-        [searchBar, filterControl, tableView, messageView, spinner, suggestionsView].forEach {
+        [searchBar, filterControl, edamamBadge, tableView, messageView, spinner, suggestionsView].forEach {
             $0.translatesAutoresizingMaskIntoConstraints = false
             view.addSubview($0)
         }
@@ -100,12 +101,17 @@ private extension RecipeSearchViewController {
             filterControl.leadingAnchor.constraint(equalTo: safeArea.leadingAnchor, constant: 16),
             filterControl.trailingAnchor.constraint(equalTo: safeArea.trailingAnchor, constant: -16),
 
-            tableView.topAnchor.constraint(equalTo: filterControl.bottomAnchor, constant: 8),
+            // Outside the table, so that it stays visible while the results scroll.
+            edamamBadge.topAnchor.constraint(equalTo: filterControl.bottomAnchor, constant: 6),
+            edamamBadge.centerXAnchor.constraint(equalTo: safeArea.centerXAnchor),
+            edamamBadge.widthAnchor.constraint(equalToConstant: 200),
+
+            tableView.topAnchor.constraint(equalTo: edamamBadge.bottomAnchor, constant: 4),
             tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
 
-            messageView.topAnchor.constraint(equalTo: filterControl.bottomAnchor),
+            messageView.topAnchor.constraint(equalTo: edamamBadge.bottomAnchor),
             messageView.leadingAnchor.constraint(equalTo: safeArea.leadingAnchor),
             messageView.trailingAnchor.constraint(equalTo: safeArea.trailingAnchor),
             messageView.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor),

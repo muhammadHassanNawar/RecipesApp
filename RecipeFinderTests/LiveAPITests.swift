@@ -38,6 +38,7 @@ final class LiveAPITests: XCTestCase {
         }
 
         let nextPage = try XCTUnwrap(first.nextPage)
+        XCTAssertEqual(nextPage.query?.contains("app_key"), false)
         let second = try answer { service.loadPage(at: nextPage, completion: $0) }
         XCTAssertFalse(second.recipes.isEmpty)
         XCTAssertNotEqual(first.recipes.map(\.id), second.recipes.map(\.id))

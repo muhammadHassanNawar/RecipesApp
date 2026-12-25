@@ -13,6 +13,11 @@ struct EdamamCredentials: Equatable {
         self.userID = userID?.isEmpty == false ? userID : nil
     }
 
+    /// HTTP Basic authentication, with the application ID as the user and the key as the password.
+    var authorization: String {
+        "Basic " + Data("\(appID):\(appKey)".utf8).base64EncodedString()
+    }
+
     /// Reads the values that `Config/Secrets.xcconfig` puts in Info.plist.
     init?(bundle: Bundle) {
         self.init(appID: bundle.object(forInfoDictionaryKey: "EdamamAppID") as? String,

@@ -37,12 +37,14 @@ final class LiveJourneyUITests: XCTestCase {
             recipes.swipeUp()
         }
         XCTAssertTrue(secondPage.waitForExistence(timeout: 30))
+        XCTAssertTrue(app.edamamBadge.isHittable, "The badge must stay visible while the results scroll")
 
         app.segmentedControls["filters"].buttons["Vegan"].tap()
         XCTAssertTrue(recipes.cells["recipe-0"].waitForExistence(timeout: 30))
         waitForImages()
         XCUIDevice.shared.appearance = .dark
         waitForImages()
+        XCTAssertTrue(app.edamamBadge.isHittable)
         try saveScreenshot("results-dark")
         XCUIDevice.shared.appearance = .light
 

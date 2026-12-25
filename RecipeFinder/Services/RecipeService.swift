@@ -30,9 +30,7 @@ final class EdamamRecipeService: RecipeServiceProtocol {
         }
         var items = [
             URLQueryItem(name: "type", value: "public"),
-            URLQueryItem(name: "q", value: query.text),
-            URLQueryItem(name: "app_id", value: credentials.appID),
-            URLQueryItem(name: "app_key", value: credentials.appKey)
+            URLQueryItem(name: "q", value: query.text)
         ]
         if let healthLabel = filter.healthLabel {
             items.append(URLQueryItem(name: "health", value: healthLabel))
@@ -59,6 +57,8 @@ final class EdamamRecipeService: RecipeServiceProtocol {
     private func send(to url: URL, credentials: EdamamCredentials, completion: @escaping Completion) -> Cancellable {
         var request = URLRequest(url: url, timeoutInterval: 20)
         request.setValue("application/json", forHTTPHeaderField: "Accept")
+        // A header keeps the keys out of the address, and so out of logs and error messages.
+        request.setValue(credentials.authorization, forHTTPHeaderField: "Authorization")
         if let userID = credentials.userID {
             request.setValue(userID, forHTTPHeaderField: "Edamam-Account-User")
         }

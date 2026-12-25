@@ -90,7 +90,7 @@ Practices followed throughout:
 ### How paging works
 
 - Edamam sends the address of the next page with each answer. The app stops when there is none.
-- That address contains the API keys, so it is only followed over https and to Edamam itself.
+- Every request carries the API keys, so that address is only followed over https and to Edamam itself.
 - The next page is requested five rows before the end, and never twice at the same time.
 - A recipe that appears on two pages is shown once.
 - If a page fails, the results stay on screen with a button to try again.
@@ -129,10 +129,9 @@ The **live tests** use the real Edamam API with your keys. They are skipped by d
 | `type` | `public` |
 | `q` | Search text |
 | `health` | `low-sugar`, `keto-friendly` or `vegan`, left out for *All* |
-| `app_id`, `app_key` | Your keys |
 | `field` | Repeated once for each recipe field the app uses, to keep answers small |
 
-The user name from `EDAMAM_USER_ID`, when there is one, is sent in the `Edamam-Account-User` header. Answers are never stored on disk.
+Your application ID and key are sent with HTTP Basic authentication, in the `Authorization` header. They never appear in an address, which could end up in a log. The user name from `EDAMAM_USER_ID`, when there is one, is sent in the `Edamam-Account-User` header. Answers and pictures are never stored on disk.
 
 | Answer | What the app does |
 | --- | --- |
@@ -142,7 +141,10 @@ The user name from `EDAMAM_USER_ID`, when there is one, is sent in the `Edamam-A
 | `429` | Asks the user to wait a minute |
 | Anything else, or no connection | Explains the problem and offers to try again |
 
-Before publishing the app:
+### Attribution
 
-- Move the API keys to a server of your own. Keys inside an app can be extracted from it.
-- Add Edamam's official attribution badge, which their terms require. The app currently credits them in text.
+Edamam's terms require its official badge wherever its data is shown. `EdamamBadgeView` puts it above the results, where it stays visible while they scroll, and at the end of each recipe. The artwork is unchanged from [Edamam's attribution page](https://developer.edamam.com/attribution): the transparent version, and the white one in Dark Mode. Recipes also name their publisher and link to the original page.
+
+### Before publishing the app
+
+Move the API keys to a server of your own. The app contains the keys it was built with, and they can be extracted from it. For the same reason, don't share builds or the `build` and `DerivedData` folders.

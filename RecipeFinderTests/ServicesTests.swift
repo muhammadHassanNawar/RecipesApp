@@ -46,9 +46,28 @@ final class ServicesTests: XCTestCase {
         XCTAssertEqual(value("type"), "public")
         XCTAssertEqual(value("q"), "red soup")
         XCTAssertEqual(value("health"), "keto-friendly")
-        XCTAssertEqual(value("app_id"), "id")
-        XCTAssertEqual(value("app_key"), "key")
+        XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Basic aWQ6a2V5")
         XCTAssertEqual(request.value(forHTTPHeaderField: "Edamam-Account-User"), "me")
+    }
+
+    func testKeysNeverAppearInAnAddress() throws {
+        let client = HTTPClientMock()
+        let service = EdamamRecipeService(client: client,
+                                          credentials: EdamamCredentials(appID: "secretID", appKey: "secretKey"))
+        _ = service.search(try SearchQuery("soup"), filter: .all) { _ in }
+
+        let json = #"""
+        {"_links": {"next": {"href": "https://api.edamam.com/api/recipes/v2?q=a%20b&app_id=secretID&_cont=x%3D%2By&app_key=secretKey"}}, "hits": []}
+        """#
+        let nextPage = try JSONDecoder().decode(EdamamSearchResponse.self, from: Data(json.utf8)).page.nextPage
+        _ = service.loadPage(at: try XCTUnwrap(nextPage)) { _ in }
+
+        XCTAssertEqual(client.requests.count, 2)
+        for request in client.requests {
+            XCTAssertEqual(request.url?.absoluteString.contains("secret"), false)
+            XCTAssertNotNil(request.value(forHTTPHeaderField: "Authorization"))
+        }
+        XCTAssertEqual(nextPage?.query, "q=a%20b&_cont=x%3D%2By")
     }
 
     func testAllFilterSendsNoHealthLabel() throws {

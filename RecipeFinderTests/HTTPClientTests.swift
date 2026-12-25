@@ -52,7 +52,7 @@ final class HTTPClientTests: XCTestCase {
     }
 
     func testResponsesAreNotStoredOnDisk() {
-        XCTAssertNil(HTTPClient.makeSession().configuration.urlCache)
+        XCTAssertNil(URLSession.withoutDiskCache().configuration.urlCache)
     }
 }
 

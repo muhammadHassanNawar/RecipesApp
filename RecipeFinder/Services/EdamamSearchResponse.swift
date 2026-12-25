@@ -14,12 +14,15 @@ struct EdamamSearchResponse: Decodable {
         RecipePage(recipes: hits.compactMap { $0.recipe?.recipe }, nextPage: nextPage)
     }
 
-    /// The link carries the API keys, so it is followed only to Edamam itself and over https.
+    /// Every request carries the API keys, so the link is followed only to Edamam itself and over https.
+    /// Keys that Edamam repeats in the link are removed, because they are sent in a header.
     private var nextPage: URL? {
         guard let url = URL(webAddress: links?.next?.href),
               url.scheme?.lowercased() == "https",
-              url.host?.lowercased() == "api.edamam.com" else { return nil }
-        return url
+              url.host?.lowercased() == "api.edamam.com",
+              var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return nil }
+        components.percentEncodedQueryItems?.removeAll { ["app_id", "app_key"].contains($0.name) }
+        return components.url
     }
 }
 

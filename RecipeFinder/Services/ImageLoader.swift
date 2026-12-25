@@ -10,7 +10,7 @@ final class ImageLoader: ImageLoaderProtocol {
     private let session: URLSession
     private let cache = NSCache<NSString, UIImage>()
 
-    init(session: URLSession = .shared) {
+    init(session: URLSession = .withoutDiskCache()) {
         self.session = session
         cache.countLimit = 200
     }

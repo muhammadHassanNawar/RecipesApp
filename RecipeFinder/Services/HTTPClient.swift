@@ -20,15 +20,8 @@ protocol HTTPClientProtocol {
 final class HTTPClient: HTTPClientProtocol {
     private let session: URLSession
 
-    init(session: URLSession = HTTPClient.makeSession()) {
+    init(session: URLSession = .withoutDiskCache()) {
         self.session = session
-    }
-
-    /// Keeps nothing on disk: request addresses contain the API key, and Edamam limits what may be stored.
-    static func makeSession() -> URLSession {
-        let configuration = URLSessionConfiguration.default
-        configuration.urlCache = nil
-        return URLSession(configuration: configuration)
     }
 
     func send<Response: Decodable>(_ request: URLRequest,

@@ -17,6 +17,7 @@ final class RecipeFinderUITests: XCTestCase {
         let recipes = app.tables["recipes"]
         XCTAssertTrue(recipes.cells.firstMatch.waitForExistence(timeout: 5))
         XCTAssertEqual(recipes.cells.count, 4)
+        XCTAssertTrue(app.edamamBadge.isHittable)
 
         app.segmentedControls["filters"].buttons["Vegan"].tap()
         XCTAssertTrue(recipes.staticTexts["Tomato Basil Soup"].waitForExistence(timeout: 5))
@@ -25,6 +26,8 @@ final class RecipeFinderUITests: XCTestCase {
         recipes.staticTexts["Tomato Basil Soup"].tap()
         XCTAssertTrue(app.staticTexts["recipeTitle"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Ingredients"].exists)
+        app.swipeUp()
+        XCTAssertTrue(app.edamamBadge.isHittable)
 
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(recipes.cells.firstMatch.waitForExistence(timeout: 5))
@@ -83,6 +86,10 @@ final class RecipeFinderUITests: XCTestCase {
 }
 
 extension XCUIApplication {
+    var edamamBadge: XCUIElement {
+        images["Powered by Edamam"]
+    }
+
     func search(for text: String) {
         let field = searchFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 10))

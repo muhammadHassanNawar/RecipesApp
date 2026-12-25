@@ -214,7 +214,7 @@ private extension RecipeRow {
 private extension ScreenMessage {
     static let start = ScreenMessage(symbolName: "fork.knife",
                                      title: "What would you like to cook?",
-                                     detail: "Search by ingredient or dish.\nRecipes are provided by Edamam.")
+                                     detail: "Search by ingredient or dish.")
 
     static func noResults(for text: String, filter: RecipeFilter) -> ScreenMessage {
         let detail = filter == .all

@@ -11,7 +11,7 @@ final class RecipeDetailsViewController: UIViewController {
     private let ingredientsHeader = RecipeDetailsViewController.makeLabel(.headline)
     private let ingredientsLabel = RecipeDetailsViewController.makeLabel(.body)
     private let websiteButton = UIButton(configuration: .borderedProminent())
-    private let creditLabel = RecipeDetailsViewController.makeLabel(.caption1, color: .secondaryLabel)
+    private let edamamBadge = EdamamBadgeView()
 
     init(presenter: RecipeDetailsPresenterProtocol, imageLoader: ImageLoaderProtocol) {
         self.presenter = presenter
@@ -48,8 +48,6 @@ final class RecipeDetailsViewController: UIViewController {
         titleLabel.accessibilityIdentifier = "recipeTitle"
         ingredientsHeader.accessibilityTraits = .header
         ingredientsHeader.text = "Ingredients"
-        creditLabel.text = "Recipe data by Edamam"
-        creditLabel.textAlignment = .center
         websiteButton.configuration?.buttonSize = .large
         websiteButton.setTitle("View Full Recipe", for: .normal)
         websiteButton.addAction(UIAction { [presenter] _ in presenter.didTapWebsite() }, for: .touchUpInside)
@@ -57,7 +55,7 @@ final class RecipeDetailsViewController: UIViewController {
 
     private func setUpLayout() {
         let textStack = UIStackView(arrangedSubviews: [
-            titleLabel, sourceLabel, healthLabelsLabel, ingredientsHeader, ingredientsLabel, websiteButton, creditLabel
+            titleLabel, sourceLabel, healthLabelsLabel, ingredientsHeader, ingredientsLabel, websiteButton, edamamBadge
         ])
         textStack.axis = .vertical
         textStack.spacing = 8
